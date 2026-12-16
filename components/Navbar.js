@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import { site, masaWhatsApp } from "@/lib/data";
-import { Phone, MessageCircle, Menu, X, UserRound } from "lucide-react";
+import { Phone, MessageCircle, Menu, X, UserRound, House, CalendarDays } from "lucide-react";
 import { useAuth } from "@/components/AuthProvider";
 
 export default function Navbar() {
@@ -22,9 +22,18 @@ export default function Navbar() {
     <header className={`nav-header ${scrolled ? "nav-scrolled" : ""}`}>
       <div className="wrap nav-inner">
         <a href="/" className="brand-logo" aria-label="Ana sayfa">
-          <div className="logo-ball-icon">
-            <span className="logo-cue-ring"></span>
-            <span className="logo-dot"></span>
+          <div className="logo-8ball" aria-hidden="true">
+            <svg viewBox="0 0 60 50">
+              <defs>
+                <radialGradient id="b8" cx="35%" cy="28%" r="75%"><stop offset="0" stopColor="#8a9099" /><stop offset=".3" stopColor="#2a2d31" /><stop offset="1" stopColor="#050506" /></radialGradient>
+              </defs>
+              <path d="M6 34 A 26 9 -16 0 1 54 18" fill="none" stroke="#B8901A" strokeWidth="3.2" strokeLinecap="round" />
+              <circle cx="30" cy="23" r="19" fill="url(#b8)" stroke="#4a4f56" strokeWidth="1" />
+              <ellipse cx="23" cy="14" rx="6" ry="3.5" fill="#fff" opacity=".22" transform="rotate(-30 23 14)" />
+              <circle cx="31" cy="22" r="8.5" fill="#fff" />
+              <text x="31" y="26.5" textAnchor="middle" fontSize="12" fontWeight="800" fill="#111" fontFamily="Arial, sans-serif">8</text>
+              <path d="M54 18 A 26 9 -16 0 1 6 34" fill="none" stroke="#F5D46A" strokeWidth="3.2" strokeLinecap="round" />
+            </svg>
           </div>
           <div className="brand-text">
             <span className="brand-main">Fethiye Bilardo</span>
@@ -34,6 +43,7 @@ export default function Navbar() {
 
         {/* Desktop Links */}
         <nav className="desktop-nav" aria-label="Ana menü">
+          <a href="/" className="nav-home" aria-label="Ana sayfa"><House size={19} /></a>
           <a href="/#masalar" className="nav-link">Masalar & Fiyat</a>
           <a href="/#salon" className="nav-link">Salon</a>
           <a href="/#yorumlar" className="nav-link">Yorumlar</a>
@@ -66,7 +76,7 @@ export default function Navbar() {
             </button>
           )}
           <a href={masaWhatsApp()} target="_blank" rel="noopener noreferrer" className="btn-primary-sm hide-mobile">
-            <span>Masa Ayırt</span>
+            <CalendarDays size={17} /><span>Masa Ayırt</span>
           </a>
           <button
             className="mobile-toggle"

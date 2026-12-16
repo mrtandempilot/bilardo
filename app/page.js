@@ -18,8 +18,8 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <Tables />
         <Salon />
+        <Tables />
         <Testimonials />
         <Location />
         <Faq items={salonFaqs} />

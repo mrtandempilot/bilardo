@@ -31,8 +31,8 @@ export default function Salon() {
         </div>
 
         <div>
-          <span className="eyebrow">Salon</span>
-          <h2 className="section-title">Ferah, temiz, <span className="text-gold">nezih</span></h2>
+          <span className="eyebrow">Fethiye Bilardo Akademisi</span>
+          <h2 className="section-title">Bilardo tutkunları için <span className="text-gold">doğru adres</span></h2>
           <p className="instructor-bio">{site.salonIntro}</p>
 
           <ul className="feature-list">
