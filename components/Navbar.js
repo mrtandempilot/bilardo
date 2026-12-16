@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
-import { site } from "@/lib/data";
+import { site, masaWhatsApp } from "@/lib/data";
 import { Phone, MessageCircle, Menu, X, UserRound, House, CalendarDays, ChevronDown } from "lucide-react";
 import { useAuth } from "@/components/AuthProvider";
 
@@ -44,19 +44,19 @@ export default function Navbar() {
         {/* Desktop Links */}
         <nav className="desktop-nav" aria-label="Ana menü">
           <a href="/" className="nav-home" aria-label="Ana sayfa"><House size={20} fill="currentColor" /></a>
+          <a href="/#masalar" className="nav-link">Masalar & Fiyat</a>
+          <a href="/#salon" className="nav-link">Salon</a>
+          <a href="/#yorumlar" className="nav-link">Yorumlar</a>
+          <a href="/#konum" className="nav-link">Konum</a>
           <div className="nav-drop">
-            <a href="/kurslar" className="nav-link">Kurslar <ChevronDown size={15} /></a>
+            <a href="/kurslar" className="nav-link">Dersler <ChevronDown size={15} /></a>
             <div className="nav-drop-menu">
-              <a href="/kurslar">Tüm Kurslar</a>
-              <a href="/kurslar#kurslar">Amerikan Pool & 3 Bant</a>
+              <a href="/kurslar">Kurslar</a>
+              <a href="/abonelik">Aylık Abonelik</a>
+              <a href="/kurslar#online">Video Dersler</a>
               <a href="/kurslar#test">Seviye Testi</a>
-              <a href="/kurslar#rezervasyon">Ders Talebi</a>
             </div>
           </div>
-          <a href="/abonelik" className="nav-link">Abonelik</a>
-          <a href="/#salon" className="nav-link">Salon</a>
-          <a href="/kurslar#online" className="nav-link">Video Dersler</a>
-          <a href="/#sss" className="nav-link">SSS</a>
         </nav>
 
         {/* Action Buttons */}
@@ -72,8 +72,8 @@ export default function Navbar() {
               <span className="hide-mobile">Giriş Yap</span>
             </button>
           )}
-          <a href="/kurslar#rezervasyon" className="btn-primary-sm hide-mobile">
-            <CalendarDays size={17} /><span>Ders Ayarla</span>
+          <a href={masaWhatsApp()} target="_blank" rel="noopener noreferrer" className="btn-primary-sm hide-mobile">
+            <CalendarDays size={17} /><span>Masa Ayırt</span>
           </a>
           <button
             className="mobile-toggle"
@@ -90,15 +90,16 @@ export default function Navbar() {
         <div className="mobile-dropdown">
           <div className="wrap mobile-links">
             <a href="/" onClick={() => setMobileOpen(false)}>🏠 Ana Sayfa</a>
-            <a href="/kurslar" onClick={() => setMobileOpen(false)}>🎱 Kurslar</a>
-            <a href="/abonelik" onClick={() => setMobileOpen(false)}>⭐ Abonelik</a>
+            <a href="/#masalar" onClick={() => setMobileOpen(false)}>🎱 Masalar & Fiyat</a>
             <a href="/#salon" onClick={() => setMobileOpen(false)}>🏆 Salon</a>
-            <a href="/kurslar#online" onClick={() => setMobileOpen(false)}>▶️ Video Dersler</a>
-            <a href="/#sss" onClick={() => setMobileOpen(false)}>❓ SSS</a>
+            <a href="/#yorumlar" onClick={() => setMobileOpen(false)}>⭐ Google Yorumları</a>
+            <a href="/#konum" onClick={() => setMobileOpen(false)}>📍 Konum & Yol Tarifi</a>
+            <a href="/kurslar" onClick={() => setMobileOpen(false)}>🎓 Dersler & Kurslar</a>
+            <a href="/abonelik" onClick={() => setMobileOpen(false)}>💳 Aylık Abonelik</a>
             <button className="mobile-auth-btn" onClick={() => { setMobileOpen(false); user ? openAccount() : openAuth("giris"); }}>
               <UserRound size={17} /> {user ? "Hesabım" : "Giriş yap / Üye ol"}
             </button>
-            <a href="/kurslar#rezervasyon" className="btn btn-gold btn-block mobile-book" onClick={() => setMobileOpen(false)}>Ders Ayarla</a>
+            <a href={masaWhatsApp()} target="_blank" rel="noopener noreferrer" className="btn btn-gold btn-block mobile-book" onClick={() => setMobileOpen(false)}>Masa Ayırt</a>
             <div className="mobile-contact-bar">
               <a href={`tel:${site.phone.replace(/[^0-9+]/g, "")}`} className="mobile-contact-btn">
                 <Phone size={16} /> {site.phone}

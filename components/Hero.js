@@ -1,11 +1,12 @@
-import { Trophy, ChevronRight, Play, GraduationCap, Target, Armchair, CirclePlay } from "lucide-react";
+import { site, masaWhatsApp } from "@/lib/data";
+import { Trophy, ChevronRight, MessageCircle, Target, Banknote, Clock, Coffee, Star } from "lucide-react";
 
 const features = [
-  { icon: GraduationCap, text: ["Profesyonel", "Eğitmenler"] },
-  { icon: Target, text: ["Birebir Özel", "Dersler"] },
-  { icon: Trophy, text: ["Turnuva", "Hazırlığı"] },
-  { icon: Armchair, text: ["Modern", "Salon"] },
-  { icon: CirclePlay, text: ["Video Dersler"] },
+  { icon: Target, text: ["8 Turnuva", "Masası"] },
+  { icon: Banknote, text: ["Masa Saati", `${site.tableHourly} TL`] },
+  { icon: Clock, text: ["Her Gün", `${site.opens} – ${site.closes}`] },
+  { icon: Coffee, text: ["Çay, Kahve", "& Tost"] },
+  { icon: Star, text: ["Google'da", "4,9 ★"] },
 ];
 
 export default function Hero() {
@@ -13,7 +14,7 @@ export default function Hero() {
     <section className="hero2">
       <div className="hero2-bg" aria-hidden="true" />
       <div className="wrap hero2-inner">
-        <p className="hero2-badge"><Trophy size={18} /> Türkiye’nin En İyi Bilardo Akademisi</p>
+        <p className="hero2-badge"><Trophy size={18} /> Fethiye'nin Bilardo Salonu</p>
 
         <h1 className="hero2-title">
           <span className="sr-only">Fethiye Bilardo Salonu – </span>
@@ -26,16 +27,16 @@ export default function Hero() {
         </h1>
 
         <p className="hero2-desc">
-          İlk kez ıstaka tutuşundan şampiyona hazırlığına kadar;<br />
-          Fethiye'de dünyanın standartlarında bilardo eğitimi.
+          Taşyaka'da 4 Amerikan ve 4 adet 3 bant turnuva masası;<br />
+          masa saati {site.tableHourly} TL, her gün {site.opens} – {site.closes} açığız.
         </p>
 
         <div className="hero2-buttons">
-          <a href="/kurslar#online" className="hero2-btn hero2-btn-gold">
-            <Play size={18} fill="currentColor" /> Eğitim Videolarını İzle <ChevronRight size={18} />
+          <a href={masaWhatsApp()} target="_blank" rel="noopener noreferrer" className="hero2-btn hero2-btn-gold">
+            <MessageCircle size={20} /> WhatsApp'tan Masa Ayırt <ChevronRight size={18} />
           </a>
-          <a href="/kurslar" className="hero2-btn hero2-btn-outline">
-            Kurslarımızı İncele <ChevronRight size={18} />
+          <a href="#masalar" className="hero2-btn hero2-btn-outline">
+            Masaları İncele <ChevronRight size={18} />
           </a>
         </div>
       </div>
@@ -45,7 +46,7 @@ export default function Hero() {
           {features.map(({ icon: Icon, text }) => (
             <li key={text.join(" ")}>
               <Icon size={36} strokeWidth={1.5} />
-              <span>{text[0]}{text[1] && <><br />{text[1]}</>}</span>
+              <span>{text[0]}<br />{text[1]}</span>
             </li>
           ))}
         </ul>
