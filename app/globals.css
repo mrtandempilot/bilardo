@@ -658,3 +658,17 @@ input:focus, select:focus, textarea:focus { border-color: var(--gold); outline: 
 .salon-strip { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .salon-strip img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); }
 @media (max-width: 640px) { .salon-strip { gap: 8px; } }
+
+/* ---------- Hero salon slaytı ---------- */
+.hero-slides { position: absolute; inset: 0; }
+.hero-slides .hero-card-img { position: absolute; inset: 0; opacity: 0; animation: heroFade 20s infinite; }
+.hero-slides .hero-card-img:nth-child(1) { animation-delay: 0s; }
+.hero-slides .hero-card-img:nth-child(2) { animation-delay: 5s; }
+.hero-slides .hero-card-img:nth-child(3) { animation-delay: 10s; }
+.hero-slides .hero-card-img:nth-child(4) { animation-delay: 15s; }
+@keyframes heroFade { 0% { opacity: 0; } 4% { opacity: 1; } 25% { opacity: 1; } 29% { opacity: 0; } 100% { opacity: 0; } }
+.hero-slides .hero-card-img:first-child { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-slides .hero-card-img { animation: none; opacity: 0; }
+  .hero-slides .hero-card-img:first-child { opacity: 1; }
+}

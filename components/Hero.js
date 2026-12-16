@@ -28,7 +28,7 @@ export default function Hero() {
           </h1>
 
           <p className="hero-desc">
-            İlk kez ıstaka tutuşundan şampiyona hazırlığına kadar; Fethiye'de Simonis çuhalı resmi masalarda, 
+            İlk kez ıstaka tutuşundan şampiyona hazırlığına kadar; Fethiye'de turnuva standartlarındaki masalarda, 
             yüksek hızlı kamera ve açı simülasyonlarıyla <strong>Amerikan (Pool)</strong> ve <strong>3 Bant (Karambol)</strong> birebir özel dersleri.
           </p>
 
@@ -64,18 +64,23 @@ export default function Hero() {
         <div className="hero-card-side">
           <div className="glass-hero-card">
             <div className="card-header-badge">
-              <span className="live-indicator"></span> Canlı Eğitim Salonu
+              <span className="live-indicator"></span> Salonumuz · Taşyaka
             </div>
             
             <div className="hero-table-preview">
-              <img
-                src="/img/hero.jpg"
-                alt="Fethiye Bilardo Akademisi Turnuva Masası"
-                className="hero-card-img"
-              />
+              <div className="hero-slides">
+                {[
+                  ["/img/hero-salon-1.jpg", "Fethiye Bilardo Akademi – LED ışıklı Zeri Tournament 3 bant masası"],
+                  ["/img/hero-salon-2.jpg", "Fethiye Bilardo Akademi salonunun genel görünümü"],
+                  ["/img/hero-salon-3.jpg", "Salonda bilardo oynayan oyuncular"],
+                  ["/img/hero-salon-4.jpg", "Fethiye Bilardo Akademi – masalar ve bar alanı"],
+                ].map(([src, alt], i) => (
+                  <img key={src} src={src} alt={alt} className="hero-card-img" fetchPriority={i === 0 ? "high" : "low"} loading={i === 0 ? "eager" : "lazy"} />
+                ))}
+              </div>
               <div className="table-overlay-tag">
-                <span className="table-tag-title">Simonis 300 Turnuva Çuhası</span>
-                <span className="table-tag-sub">Turnuva standardında masalar</span>
+                <span className="table-tag-title">Zeri & Gabriels turnuva masaları</span>
+                <span className="table-tag-sub">Amerikan pool & 3 bant</span>
               </div>
             </div>
 
