@@ -17,12 +17,12 @@ export default function Home() {
       <main>
         <Hero />
         <Instructor />
-        <LevelQuiz />
         <VideoLessons />
         <Drills />
         <Testimonials />
         <Faq />
         <BookingForm />
+        <LevelQuiz />
       </main>
       <Footer />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData()) }} />
