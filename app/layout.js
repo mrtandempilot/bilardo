@@ -7,7 +7,7 @@ const archivo = Archivo({ subsets: ["latin", "latin-ext"], axes: ["wdth"], displ
 
 const title = "Fethiye Bilardo Dersi ve Kursu | Fethiye Bilardo Akademisi";
 const description =
-  "Fethiye'de TBF lisanslı antrenör Hakan Çavuşoğlu'ndan birebir bilardo dersi. Amerikan pool ve 3 bant kursları, başlangıçtan turnuvaya. Saatlik 2.000 TL, paket ve abonelik indirimi.";
+  "Fethiye Taşyaka'da birebir bilardo dersi ve kursları. Amerikan pool ve 3 bant, başlangıçtan turnuvaya. Google'da 4,9 puan. Saatlik 2.000 TL, paket ve abonelik indirimi.";
 
 export const metadata = {
   metadataBase: new URL(site.url),
@@ -15,7 +15,6 @@ export const metadata = {
   description,
   alternates: { canonical: "/" },
   applicationName: site.name,
-  authors: [{ name: site.instructor }],
   category: "sports",
   openGraph: {
     type: "website",

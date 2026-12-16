@@ -40,7 +40,7 @@ export default function Navbar() {
           </a>
           <a href="/#kurslar" className="nav-link">Kurslar & Branşlar</a>
           <a href="/#abonelik" className="nav-link">Abonelik</a>
-          <a href="/#egitmen" className="nav-link">Eğitmen & Salon</a>
+          <a href="/#salon" className="nav-link">Salon</a>
           <a href="/#online" className="nav-link">Video Dersler</a>
           <a href="/#drills" className="nav-link">Antrenmanlar</a>
           <a href="/#sss" className="nav-link">SSS</a>
@@ -89,7 +89,7 @@ export default function Navbar() {
             <a href="/#simulator" onClick={() => setMobileOpen(false)}>🎯 Açı & Vuruş Simülatörü</a>
             <a href="/#kurslar" onClick={() => setMobileOpen(false)}>🎱 Kurslar & Müfredat</a>
             <a href="/#abonelik" onClick={() => setMobileOpen(false)}>⭐ Aylık VIP Abonelik</a>
-            <a href="/#egitmen" onClick={() => setMobileOpen(false)}>🏆 Eğitmen & Salon</a>
+            <a href="/#salon" onClick={() => setMobileOpen(false)}>🏆 Salon</a>
             <a href="/#online" onClick={() => setMobileOpen(false)}>▶️ Online Video Arşivi</a>
             <a href="/#drills" onClick={() => setMobileOpen(false)}>📋 Antrenman Egzersizleri</a>
             <a href="/#test" onClick={() => setMobileOpen(false)}>🧭 Seviye Belirleme Testi</a>

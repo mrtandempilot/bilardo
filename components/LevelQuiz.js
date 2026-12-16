@@ -196,7 +196,7 @@ export default function LevelQuiz() {
 
               <div className="result-advice-banner">
                 <Award size={20} className="text-gold" />
-                <p><strong>Antrenör Özel Tavsiyesi:</strong> {result.advice}</p>
+                <p><strong>Sana özel tavsiye:</strong> {result.advice}</p>
               </div>
 
               <div className="result-actions">

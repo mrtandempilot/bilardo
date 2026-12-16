@@ -1,8 +1,8 @@
 "use client";
 import { site } from "@/lib/data";
-import { Award, Clock, Trophy, Target, ArrowRight, Play, Sparkles } from "lucide-react";
+import { Award, Clock, Trophy, Target, ArrowRight, Play, Sparkles, Star } from "lucide-react";
 
-const statIcons = {
+const statIcons = { Star,
   Clock: Clock,
   Trophy: Trophy,
   Award: Award,
@@ -19,7 +19,7 @@ export default function Hero() {
           <div className="hero-badge">
             <span className="badge-pulse"></span>
             <Sparkles size={14} className="badge-sparkle" />
-            <span>TBF lisanslı antrenör · Birebir özel ders</span>
+            <span>Google’da 4,9 ★ · Birebir özel ders</span>
           </div>
 
           <h1 className="hero-title">
@@ -75,20 +75,15 @@ export default function Hero() {
               />
               <div className="table-overlay-tag">
                 <span className="table-tag-title">Simonis 300 Turnuva Çuhası</span>
-                <span className="table-tag-sub">Resmi TBF Standartlarında</span>
+                <span className="table-tag-sub">Turnuva standardında masalar</span>
               </div>
             </div>
 
             <div className="hero-card-footer">
               <div className="coach-quick-info">
-                <img
-                  src="/img/coach-avatar.jpg"
-                  alt={site.instructor}
-                  className="coach-avatar-sm"
-                />
                 <div>
-                  <div className="coach-name">{site.instructor}</div>
-                  <div className="coach-role">TBF 2. Kademe Antrenör</div>
+                  <div className="coach-name">{site.name}</div>
+                  <div className="coach-role">Taşyaka, Fethiye</div>
                 </div>
               </div>
               <a href="#rezervasyon" className="card-quick-cta">

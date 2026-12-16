@@ -1,9 +1,9 @@
-import { Award, MapPin, Clock, Video, Trophy, Sparkles, MessageCircle, Phone } from "lucide-react";
+import { MapPin, Clock, Video, MessageCircle, Phone } from "lucide-react";
 import { site } from "@/lib/data";
 
-export default function Instructor() {
+export default function Salon() {
   return (
-    <section id="egitmen" className="section">
+    <section id="salon" className="section">
       <div className="wrap instructor-grid">
         <div>
           <div className="instructor-media">
@@ -31,39 +31,9 @@ export default function Instructor() {
         </div>
 
         <div>
-          <span className="eyebrow">TBF Lisanslı Antrenör & Salon</span>
-          <h2 className="section-title">{site.instructor}</h2>
-          <p className="instructor-title">
-            <Award size={18} /> {site.instructorTitle}
-          </p>
-          <p className="instructor-bio">{site.instructorBio}</p>
-
-          {/* Nikola Tesla Alıntısı */}
-          {site.quote && (
-            <div className="coach-quote-box">
-              <Sparkles size={18} className="quote-sparkle" />
-              <blockquote className="coach-quote-text">
-                “{site.quote}”
-              </blockquote>
-              <span className="coach-quote-author">— {site.quoteAuthor}</span>
-            </div>
-          )}
-
-          {/* Başarılar & Dereceler */}
-          <div className="achievements-wrap">
-            <span className="achievements-label">Kariyer & Şampiyonluklar</span>
-            <div className="achievements-grid">
-              {site.achievements.map((a, i) => (
-                <div key={i} className="achievement-item">
-                  <span className="achieve-year">{a.year}</span>
-                  <div>
-                    <strong>{a.title}</strong>
-                    <small>{a.detail}</small>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+          <span className="eyebrow">Salon</span>
+          <h2 className="section-title">Fethiye'nin <span className="text-gold">bilardo akademisi</span></h2>
+          <p className="instructor-bio">{site.salonIntro}</p>
 
           <ul className="feature-list">
             <li>
@@ -91,7 +61,7 @@ export default function Instructor() {
 
           <div className="coach-cta-row">
             <a
-              href={`https://wa.me/${site.whatsapp}?text=Merhaba%20Hakan%20Hocam%2C%20bilardo%20dersleri%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.`}
+              href={`https://wa.me/${site.whatsapp}?text=Merhaba%2C%20bilardo%20dersleri%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.`}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-gold"

@@ -371,13 +371,13 @@ export default function ShotSimulator() {
               </svg>
             </div>
 
-            {/* Eğitmen Açıklama Notu */}
+            {/* Taktik notu */}
             <div className="coach-sim-note">
               <div className="note-icon">
                 <Compass size={20} className="text-gold" />
               </div>
               <div className="note-text">
-                <strong>Hakan Hoca'nın Taktik Analizi:</strong> Çıkış noktanız <strong>{departure}</strong> ve varış noktanız <strong>{arrival}</strong> olduğunda; saat 1.30 yönünde tam 2 falso ve 2. vites (orta tempo) hızla üst banttaki <strong>{aimTarget} elmasına</strong> vurduğunuzda, beyaz top 3. bantta tam <strong>{arrival}</strong> noktasına iner ve karambol sayısı kesinleşir.
+                <strong>Taktik Analizi:</strong> Çıkış noktanız <strong>{departure}</strong> ve varış noktanız <strong>{arrival}</strong> olduğunda; saat 1.30 yönünde tam 2 falso ve 2. vites (orta tempo) hızla üst banttaki <strong>{aimTarget} elmasına</strong> vurduğunuzda, beyaz top 3. bantta tam <strong>{arrival}</strong> noktasına iner ve karambol sayısı kesinleşir.
               </div>
             </div>
           </div>
