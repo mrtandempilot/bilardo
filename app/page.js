@@ -1,4 +1,5 @@
 import Navbar from "@/components/Navbar";
+import NewsTicker from "@/components/NewsTicker";
 import Hero from "@/components/Hero";
 import Instructor from "@/components/Instructor";
 import LevelQuiz from "@/components/LevelQuiz";
@@ -12,6 +13,7 @@ import { structuredData } from "@/lib/seo";
 export default function Home() {
   return (
     <>
+      <NewsTicker />
       <Navbar />
       <main>
         <Hero />

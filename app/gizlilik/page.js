@@ -1,4 +1,5 @@
 import Navbar from "@/components/Navbar";
+import NewsTicker from "@/components/NewsTicker";
 import Footer from "@/components/Footer";
 import { site } from "@/lib/data";
 
@@ -11,6 +12,7 @@ export const metadata = {
 export default function Gizlilik() {
   return (
     <>
+      <NewsTicker />
       <Navbar />
       <main className="section legal">
         <div className="wrap prose">

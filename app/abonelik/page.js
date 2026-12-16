@@ -1,4 +1,5 @@
 import Navbar from "@/components/Navbar";
+import NewsTicker from "@/components/NewsTicker";
 import Subscriptions from "@/components/Subscriptions";
 import BookingForm from "@/components/BookingForm";
 import Footer from "@/components/Footer";
@@ -13,6 +14,7 @@ export const metadata = {
 export default function AbonelikPage() {
   return (
     <>
+      <NewsTicker />
       <Navbar />
       <main className="page-top">
         <Subscriptions />

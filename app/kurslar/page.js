@@ -1,4 +1,5 @@
 import Navbar from "@/components/Navbar";
+import NewsTicker from "@/components/NewsTicker";
 import Courses from "@/components/Courses";
 import BookingForm from "@/components/BookingForm";
 import Footer from "@/components/Footer";
@@ -13,6 +14,7 @@ export const metadata = {
 export default function KurslarPage() {
   return (
     <>
+      <NewsTicker />
       <Navbar />
       <main className="page-top">
         <Courses />
