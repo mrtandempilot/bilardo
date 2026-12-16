@@ -1,6 +1,6 @@
 "use client";
 import { site } from "@/lib/data";
-import { Award, Clock, Trophy, Target, ArrowRight, Play, Sparkles, Star } from "lucide-react";
+import { Award, Clock, Trophy, Target, ArrowRight, Play, Sparkles, Star, MapPin } from "lucide-react";
 
 const statIcons = { Star,
   Clock: Clock,
@@ -29,7 +29,7 @@ export default function Hero() {
 
           <p className="hero-desc">
             İlk kez ıstaka tutuşundan şampiyona hazırlığına kadar; Fethiye'de turnuva standartlarındaki masalarda, 
-            yüksek hızlı kamera ve açı simülasyonlarıyla <strong>Amerikan (Pool)</strong> ve <strong>3 Bant (Karambol)</strong> birebir özel dersleri.
+            video vuruş analiziyle <strong>Amerikan (Pool)</strong> ve <strong>3 Bant (Karambol)</strong> birebir özel dersleri.
           </p>
 
           <div className="hero-buttons">
@@ -37,9 +37,9 @@ export default function Hero() {
               <span>Kursları ve Seviyeleri İncele</span>
               <ArrowRight size={18} />
             </a>
-            <a href="#simulator" className="btn-hero-secondary">
-              <span className="btn-icon-circle"><Play size={14} fill="#eab308" /></span>
-              <span>Açı & Vuruş Simülatörü</span>
+            <a href="#salon" className="btn-hero-secondary">
+              <span className="btn-icon-circle"><MapPin size={14} /></span>
+              <span>Salonu Gör</span>
             </a>
           </div>
 

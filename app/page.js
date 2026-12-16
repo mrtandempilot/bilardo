@@ -1,6 +1,5 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import ShotSimulator from "@/components/ShotSimulator";
 import Courses from "@/components/Courses";
 import Instructor from "@/components/Instructor";
 import LevelQuiz from "@/components/LevelQuiz";
@@ -18,7 +17,6 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <ShotSimulator />
         <Courses />
         <Instructor />
         <LevelQuiz />

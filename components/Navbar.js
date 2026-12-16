@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import { site } from "@/lib/data";
-import { Phone, MessageCircle, Menu, X, Target, UserRound } from "lucide-react";
+import { Phone, MessageCircle, Menu, X, UserRound } from "lucide-react";
 import { useAuth } from "@/components/AuthProvider";
 
 export default function Navbar() {
@@ -34,10 +34,6 @@ export default function Navbar() {
 
         {/* Desktop Links */}
         <nav className="desktop-nav" aria-label="Ana menü">
-          <a href="/#simulator" className="nav-link">
-            <Target size={15} className="nav-icon-highlight" />
-            Vuruş Simülatörü
-          </a>
           <a href="/#kurslar" className="nav-link">Kurslar & Branşlar</a>
           <a href="/#abonelik" className="nav-link">Abonelik</a>
           <a href="/#salon" className="nav-link">Salon</a>
@@ -86,7 +82,6 @@ export default function Navbar() {
       {mobileOpen && (
         <div className="mobile-dropdown">
           <div className="wrap mobile-links">
-            <a href="/#simulator" onClick={() => setMobileOpen(false)}>🎯 Açı & Vuruş Simülatörü</a>
             <a href="/#kurslar" onClick={() => setMobileOpen(false)}>🎱 Kurslar & Müfredat</a>
             <a href="/#abonelik" onClick={() => setMobileOpen(false)}>⭐ Aylık VIP Abonelik</a>
             <a href="/#salon" onClick={() => setMobileOpen(false)}>🏆 Salon</a>
