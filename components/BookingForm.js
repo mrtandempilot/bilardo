@@ -14,6 +14,11 @@ export default function BookingForm() {
       setStatus((s) => (s === "sent" ? "idle" : s));
     };
     window.addEventListener("paket-sec", onPick);
+    try {
+      const saved = sessionStorage.getItem("paket");
+      if (saved && packageOptions.includes(saved)) setChoice(saved);
+      sessionStorage.removeItem("paket");
+    } catch {}
     return () => window.removeEventListener("paket-sec", onPick);
   }, []);
 

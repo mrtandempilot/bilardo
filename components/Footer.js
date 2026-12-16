@@ -9,7 +9,7 @@ export default function Footer() {
         <div>
           <strong className="foot-brand">{site.name}</strong>
           <p>{site.tagline}</p>
-          <p>Fethiye, Ölüdeniz, Çalış ve Göcek'te birebir Amerikan pool ve 3 bant bilardo dersi.</p>
+          <p>4 Amerikan ve 4 adet 3 bant masa · masa saati {site.tableHourly} TL. Birebir bilardo dersi de veriyoruz.</p>
           <p className="foot-social">
             <a href={site.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Camera size={16} /> Instagram</a>
             <a href={site.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube"><CirclePlay size={16} /> YouTube</a>

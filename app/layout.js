@@ -5,9 +5,9 @@ import AuthProvider from "@/components/AuthProvider";
 
 const archivo = Archivo({ subsets: ["latin", "latin-ext"], axes: ["wdth"], display: "swap" });
 
-const title = "Fethiye Bilardo Dersi ve Kursu | Fethiye Bilardo Akademisi";
+const title = "Fethiye Bilardo Salonu – 8 Masa, Saati 300 TL | Fethiye Bilardo Akademisi";
 const description =
-  "Fethiye Taşyaka'da birebir bilardo dersi ve kursları. Amerikan pool ve 3 bant, başlangıçtan turnuvaya. Google'da 4,9 puan. Saatlik 2.000 TL, paket ve abonelik indirimi.";
+  "Fethiye Taşyaka'da bilardo salonu: 4 Amerikan pool ve 4 adet 3 bant turnuva masası. Masa saati 300 TL, her gün 10:00–00:00 açık. Google'da 4,9 puan. WhatsApp'tan masa ayırt.";
 
 export const metadata = {
   metadataBase: new URL(site.url),

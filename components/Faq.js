@@ -1,6 +1,5 @@
-import { faqs } from "@/lib/data";
-
-export default function Faq() {
+export default function Faq({ items, title = "Sık sorulan", accent = "sorular" }) {
+  const faqs = items;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -12,7 +11,7 @@ export default function Faq() {
       <div className="wrap faq-wrap">
         <div className="section-head">
           <span className="eyebrow">SSS</span>
-          <h2 className="section-title">Sık sorulan <span className="text-gold">sorular</span></h2>
+          <h2 className="section-title">{title} <span className="text-gold">{accent}</span></h2>
         </div>
         <div className="faq-list">
           {faqs.map((f, i) => (

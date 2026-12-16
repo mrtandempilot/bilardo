@@ -62,7 +62,7 @@ function Hesap() {
       <div className="auth-actions">
         {isAdmin && <a href="/yonetim" className="btn btn-ghost btn-block"><LayoutDashboard size={16} /> Yönetim paneli</a>}
         {aktifAbone ? (
-          <a href="#online" className="btn btn-gold btn-block" onClick={closeModal}>Video derslere git</a>
+          <a href="/kurslar#online" className="btn btn-gold btn-block" onClick={closeModal}>Video derslere git</a>
         ) : (
           <button className="btn btn-gold btn-block" onClick={() => { closeModal(); pickPackage(subLabel(subscriptions[0])); }}>
             {abonelik ? "Aboneliği yenile" : "Abone ol"}

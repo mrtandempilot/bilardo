@@ -1,6 +1,6 @@
 "use client";
-import { site } from "@/lib/data";
-import { Award, Clock, Trophy, Target, ArrowRight, Play, Sparkles, Star, MapPin } from "lucide-react";
+import { site, masaWhatsApp } from "@/lib/data";
+import { Award, Clock, Trophy, Target, Sparkles, Star, MapPin, MessageCircle } from "lucide-react";
 
 const statIcons = { Star,
   Clock: Clock,
@@ -19,27 +19,27 @@ export default function Hero() {
           <div className="hero-badge">
             <span className="badge-pulse"></span>
             <Sparkles size={14} className="badge-sparkle" />
-            <span>Google’da 4,9 ★ · Birebir özel ders</span>
+            <span>Google’da 4,9 ★ · 80+ yorum</span>
           </div>
 
           <h1 className="hero-title">
-            <span className="hero-kicker">Fethiye Bilardo Dersi ve Kursu</span>
-            Bilardoyu Şansa Değil, <span className="text-gold-gradient">Geometri ve Fiziğe</span> Bırak.
+            <span className="hero-kicker">Fethiye Bilardo Salonu</span>
+            Masa hazır, <span className="text-gold-gradient">gel oyna.</span>
           </h1>
 
           <p className="hero-desc">
-            İlk kez ıstaka tutuşundan şampiyona hazırlığına kadar; Fethiye'de turnuva standartlarındaki masalarda, 
-            video vuruş analiziyle <strong>Amerikan (Pool)</strong> ve <strong>3 Bant (Karambol)</strong> birebir özel dersleri.
+            Taşyaka'da <strong>4 Amerikan</strong> ve <strong>4 adet 3 bant</strong> turnuva masası. Masa saati <strong>{site.tableHourly} TL</strong>,
+            her gün {site.opens} – {site.closes} açığız. Arkadaşınla, ailenle gel; çayın, kahven bizden hazır.
           </p>
 
           <div className="hero-buttons">
-            <a href="/kurslar" className="btn-hero-primary">
-              <span>Kursları ve Seviyeleri İncele</span>
-              <ArrowRight size={18} />
+            <a href={masaWhatsApp()} target="_blank" rel="noopener noreferrer" className="btn-hero-primary">
+              <MessageCircle size={18} />
+              <span>WhatsApp'tan Masa Ayırt</span>
             </a>
-            <a href="#salon" className="btn-hero-secondary">
+            <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn-hero-secondary">
               <span className="btn-icon-circle"><MapPin size={14} /></span>
-              <span>Salonu Gör</span>
+              <span>Yol Tarifi</span>
             </a>
           </div>
 
@@ -47,15 +47,15 @@ export default function Hero() {
           <div className="hero-perks">
             <div className="perk-item">
               <span className="perk-dot"></span>
-              <span>Birebir Özel Antrenör</span>
+              <span>8 masa</span>
             </div>
             <div className="perk-item">
               <span className="perk-dot"></span>
-              <span>Lazer & Video Vuruş Analizi</span>
+              <span>Çay, kahve, tost</span>
             </div>
             <div className="perk-item">
               <span className="perk-dot"></span>
-              <span>Esnek Randevu Saatleri</span>
+              <span>Aileyle gelinir</span>
             </div>
           </div>
         </div>
@@ -91,8 +91,8 @@ export default function Hero() {
                   <div className="coach-role">Taşyaka, Fethiye</div>
                 </div>
               </div>
-              <a href="#rezervasyon" className="card-quick-cta">
-                Randevu Al →
+              <a href={masaWhatsApp()} target="_blank" rel="noopener noreferrer" className="card-quick-cta">
+                Masa Ayırt →
               </a>
             </div>
           </div>

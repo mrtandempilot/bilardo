@@ -1,13 +1,14 @@
 import Navbar from "@/components/Navbar";
 import NewsTicker from "@/components/NewsTicker";
 import Hero from "@/components/Hero";
-import Instructor from "@/components/Instructor";
-import LevelQuiz from "@/components/LevelQuiz";
-import VideoLessons from "@/components/VideoLessons";
+import Tables from "@/components/Tables";
+import Salon from "@/components/Instructor";
 import Testimonials from "@/components/Testimonials";
+import Location from "@/components/Location";
 import Faq from "@/components/Faq";
-import BookingForm from "@/components/BookingForm";
+import LessonsTeaser from "@/components/LessonsTeaser";
 import Footer from "@/components/Footer";
+import { salonFaqs } from "@/lib/data";
 import { structuredData } from "@/lib/seo";
 
 export default function Home() {
@@ -17,12 +18,12 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <Instructor />
-        <VideoLessons />
+        <Tables />
+        <Salon />
         <Testimonials />
-        <Faq />
-        <BookingForm />
-        <LevelQuiz />
+        <Location />
+        <Faq items={salonFaqs} />
+        <LessonsTeaser />
       </main>
       <Footer />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData()) }} />

@@ -1,5 +1,5 @@
-import { MapPin, Clock, Video, MessageCircle, Phone } from "lucide-react";
-import { site } from "@/lib/data";
+import { MapPin, Clock, Coffee, Users, MessageCircle, Phone } from "lucide-react";
+import { site, masaWhatsApp } from "@/lib/data";
 
 export default function Salon() {
   return (
@@ -32,21 +32,28 @@ export default function Salon() {
 
         <div>
           <span className="eyebrow">Salon</span>
-          <h2 className="section-title">Fethiye'nin <span className="text-gold">bilardo akademisi</span></h2>
+          <h2 className="section-title">Ferah, temiz, <span className="text-gold">nezih</span></h2>
           <p className="instructor-bio">{site.salonIntro}</p>
 
           <ul className="feature-list">
             <li>
-              <span className="feature-icon"><Video size={20} /></span>
+              <span className="feature-icon"><Coffee size={20} /></span>
               <div>
-                <strong>Video ile vuruş analizi</strong>
-                <span>Duruşun ve ıstaka hattın kayda alınır, hatayı kendi gözünle görürsün.</span>
+                <strong>Çay, kahve ve atıştırmalık</strong>
+                <span>Soğuk ve sıcak içecekler, tost. Oyun aralarında bekleme alanında dinlen.</span>
+              </div>
+            </li>
+            <li>
+              <span className="feature-icon"><Users size={20} /></span>
+              <div>
+                <strong>Aileyle, arkadaşlarla</strong>
+                <span>Masalar arası geniş, ortam sakin; eşinle, çocuklarınla rahatça gelebilirsin.</span>
               </div>
             </li>
             <li>
               <span className="feature-icon"><Clock size={20} /></span>
               <div>
-                <strong>Esnek randevu</strong>
+                <strong>Her gün açık</strong>
                 <span>{site.workingHours}</span>
               </div>
             </li>
@@ -61,12 +68,12 @@ export default function Salon() {
 
           <div className="coach-cta-row">
             <a
-              href={`https://wa.me/${site.whatsapp}?text=Merhaba%2C%20bilardo%20dersleri%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.`}
+              href={masaWhatsApp()}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-gold"
             >
-              <MessageCircle size={18} /> WhatsApp ile Yazın
+              <MessageCircle size={18} /> Masa Ayırt
             </a>
             <a
               href={`tel:${site.phone.replace(/[^0-9+]/g, "")}`}
