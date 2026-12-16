@@ -16,9 +16,10 @@ export default function Hero() {
         <p className="hero2-badge"><Trophy size={18} /> Türkiye’nin En İyi Bilardo Akademisi</p>
 
         <h1 className="hero2-title">
-          Bilardoyu Şansa Değil,<br />
-          <span className="hero2-gold">Geometri ve Fiziğe</span><br />
-          Bırak.
+          <span className="sr-only">Fethiye Bilardo Salonu – </span>
+          Masa Hazır,<br />
+          <span className="hero2-gold">Istakan Seni</span><br />
+          Bekliyor.
           <svg className="hero2-swoosh" viewBox="0 0 200 14" aria-hidden="true" preserveAspectRatio="none">
             <path d="M2 11 C 60 3, 140 2, 198 4" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
           </svg>
