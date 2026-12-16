@@ -1,12 +1,11 @@
-import { site, masaWhatsApp } from "@/lib/data";
-import { Trophy, ChevronRight, MessageCircle, Target, Banknote, Clock, Coffee, Star } from "lucide-react";
+import { Trophy, ChevronRight, Play, GraduationCap, Target, Armchair, CirclePlay } from "lucide-react";
 
 const features = [
-  { icon: Target, text: ["8 Turnuva", "Masası"] },
-  { icon: Banknote, text: ["Masa Saati", `${site.tableHourly} TL`] },
-  { icon: Clock, text: ["Her Gün", `${site.opens} – ${site.closes}`] },
-  { icon: Coffee, text: ["Çay, Kahve", "& Tost"] },
-  { icon: Star, text: ["Google'da", "4,9 ★"] },
+  { icon: GraduationCap, text: ["Profesyonel", "Eğitmenler"] },
+  { icon: Target, text: ["Birebir Özel", "Dersler"] },
+  { icon: Trophy, text: ["Turnuva", "Hazırlığı"] },
+  { icon: Armchair, text: ["Modern", "Salon"] },
+  { icon: CirclePlay, text: ["Video Dersler"] },
 ];
 
 export default function Hero() {
@@ -14,27 +13,28 @@ export default function Hero() {
     <section className="hero2">
       <div className="hero2-bg" aria-hidden="true" />
       <div className="wrap hero2-inner">
-        <p className="hero2-badge"><Trophy size={17} /> Fethiye'nin Bilardo Salonu</p>
+        <p className="hero2-badge"><Trophy size={18} /> Türkiye’nin En İyi Bilardo Akademisi</p>
 
         <h1 className="hero2-title">
-          <span className="sr-only">Fethiye Bilardo Salonu – </span>
-          Masa Hazır,<br />
-          <span className="hero2-gold">Gel Oyna.</span>
+          Bilardoyu Şansa Değil,<br />
+          <span className="hero2-gold">Geometri ve Fiziğe</span><br />
+          Bırak.
           <svg className="hero2-swoosh" viewBox="0 0 200 14" aria-hidden="true" preserveAspectRatio="none">
-            <path d="M2 10 C 60 2, 140 2, 198 6" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+            <path d="M2 11 C 60 3, 140 2, 198 4" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
           </svg>
         </h1>
 
         <p className="hero2-desc">
-          Taşyaka'da 4 Amerikan ve 4 adet 3 bant turnuva masası. Masa saati {site.tableHourly} TL; arkadaşınla, ailenle gel, keyfine bak.
+          İlk kez ıstaka tutuşundan şampiyona hazırlığına kadar;<br />
+          Fethiye'de dünyanın standartlarında bilardo eğitimi.
         </p>
 
         <div className="hero2-buttons">
-          <a href={masaWhatsApp()} target="_blank" rel="noopener noreferrer" className="hero2-btn hero2-btn-gold">
-            <MessageCircle size={20} /> WhatsApp'tan Masa Ayırt <ChevronRight size={18} />
+          <a href="/kurslar#online" className="hero2-btn hero2-btn-gold">
+            <Play size={18} fill="currentColor" /> Eğitim Videolarını İzle <ChevronRight size={18} />
           </a>
-          <a href="#masalar" className="hero2-btn hero2-btn-outline">
-            Masaları İncele <ChevronRight size={18} />
+          <a href="/kurslar" className="hero2-btn hero2-btn-outline">
+            Kurslarımızı İncele <ChevronRight size={18} />
           </a>
         </div>
       </div>
@@ -43,8 +43,8 @@ export default function Hero() {
         <ul className="wrap hero2-features">
           {features.map(({ icon: Icon, text }) => (
             <li key={text.join(" ")}>
-              <Icon size={34} strokeWidth={1.6} />
-              <span>{text[0]}<br />{text[1]}</span>
+              <Icon size={36} strokeWidth={1.5} />
+              <span>{text[0]}{text[1] && <><br />{text[1]}</>}</span>
             </li>
           ))}
         </ul>
