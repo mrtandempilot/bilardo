@@ -35,7 +35,7 @@ export default function Navbar() {
         {/* Desktop Links */}
         <nav className="desktop-nav" aria-label="Ana menü">
           <a href="/kurslar" className="nav-link">Kurslar & Branşlar</a>
-          <a href="/#abonelik" className="nav-link">Abonelik</a>
+          <a href="/abonelik" className="nav-link">Abonelik</a>
           <a href="/#salon" className="nav-link">Salon</a>
           <a href="/#online" className="nav-link">Video Dersler</a>
           <a href="/#drills" className="nav-link">Antrenmanlar</a>
@@ -83,7 +83,7 @@ export default function Navbar() {
         <div className="mobile-dropdown">
           <div className="wrap mobile-links">
             <a href="/kurslar" onClick={() => setMobileOpen(false)}>🎱 Kurslar & Müfredat</a>
-            <a href="/#abonelik" onClick={() => setMobileOpen(false)}>⭐ Aylık VIP Abonelik</a>
+            <a href="/abonelik" onClick={() => setMobileOpen(false)}>⭐ Aylık VIP Abonelik</a>
             <a href="/#salon" onClick={() => setMobileOpen(false)}>🏆 Salon</a>
             <a href="/#online" onClick={() => setMobileOpen(false)}>▶️ Online Video Arşivi</a>
             <a href="/#drills" onClick={() => setMobileOpen(false)}>📋 Antrenman Egzersizleri</a>
