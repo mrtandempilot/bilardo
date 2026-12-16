@@ -653,3 +653,8 @@ input:focus, select:focus, textarea:focus { border-color: var(--gold); outline: 
 .testi-foot .fine { margin: 0; }
 @media (max-width: 980px) { .testi-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .testi-grid { grid-template-columns: 1fr; } .testi-head { align-items: flex-start; } }
+
+/* ---------- Salon fotoğrafları ---------- */
+.salon-strip { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.salon-strip img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); }
+@media (max-width: 640px) { .salon-strip { gap: 8px; } }

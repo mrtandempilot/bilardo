@@ -5,22 +5,29 @@ export default function Instructor() {
   return (
     <section id="egitmen" className="section">
       <div className="wrap instructor-grid">
-        <div className="instructor-media">
+        <div>
+          <div className="instructor-media">
           <img
-            src="/img/coach.jpg"
-            alt={`${site.instructor} – Kupa ve Turnuva Başarıları ile`}
+            src="/img/salon-genel.jpg"
+            alt="Fethiye Bilardo Akademi salonu – Amerikan pool ve 3 bant masaları"
             className="instructor-img"
             loading="lazy"
           />
           <div className="instructor-action-badge">
             <img
-              src="/img/coach-action.jpg"
-              alt={`${site.instructor} – 3 Bant Turnuva Vuruş Anı`}
+              src="/img/salon-masa.jpg"
+              alt="Fethiye Bilardo Akademi – Zeri Tournament 3 bant masası"
               className="instructor-img-sm"
               loading="lazy"
             />
-            <span className="action-tag">🏆 Turnuva Maçı</span>
+            <span className="action-tag">🎱 Turnuva masaları</span>
           </div>
+          </div>
+          <ul className="salon-strip">
+            <li><img src="/img/salon-giris.jpg" alt="Fethiye Bilardo Akademi girişi, Taşyaka" loading="lazy" /></li>
+            <li><img src="/img/salon-kupalar.jpg" alt="Salondaki kupa ve ödül köşesi" loading="lazy" /></li>
+            <li><img src="/img/salon-masalar.jpg" alt="Salondaki bilardo masaları" loading="lazy" /></li>
+          </ul>
         </div>
 
         <div>
