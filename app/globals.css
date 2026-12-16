@@ -672,3 +672,4 @@ input:focus, select:focus, textarea:focus { border-color: var(--gold); outline: 
   .hero-slides .hero-card-img { animation: none; opacity: 0; }
   .hero-slides .hero-card-img:first-child { opacity: 1; }
 }
+.page-top { padding-top: var(--nav-h); }

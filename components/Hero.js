@@ -33,7 +33,7 @@ export default function Hero() {
           </p>
 
           <div className="hero-buttons">
-            <a href="#kurslar" className="btn-hero-primary">
+            <a href="/kurslar" className="btn-hero-primary">
               <span>Kursları ve Seviyeleri İncele</span>
               <ArrowRight size={18} />
             </a>

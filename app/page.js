@@ -1,6 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import Courses from "@/components/Courses";
+import Subscriptions from "@/components/Subscriptions";
 import Instructor from "@/components/Instructor";
 import LevelQuiz from "@/components/LevelQuiz";
 import VideoLessons from "@/components/VideoLessons";
@@ -17,7 +17,7 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <Courses />
+        <Subscriptions />
         <Instructor />
         <LevelQuiz />
         <VideoLessons />
