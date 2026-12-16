@@ -90,7 +90,7 @@ p { margin: 0 0 1em; }
 .mobile-contact-btn.whatsapp { background: rgba(37, 211, 102, .12); border-color: rgba(37, 211, 102, .35); color: #4ADE80; }
 
 /* ---------- Hero ---------- */
-.hero-section { position: relative; padding-top: calc(var(--nav-h) + 64px); overflow: hidden; background: url("/img/hero-bg-salon.jpg") center 40% / cover no-repeat, var(--bg); }
+.hero-section { position: relative; padding-top: calc(var(--nav-h) + 64px); overflow: hidden; background: url("/img/toplar.jpg") center 30% / cover no-repeat, var(--bg); }
 .hero-bg-overlay { position: absolute; inset: 0; background: radial-gradient(ellipse at 75% 20%, rgba(17,105,74,.35), transparent 60%), linear-gradient(90deg, rgba(8,17,13,.97) 0%, rgba(8,17,13,.9) 45%, rgba(8,17,13,.72) 100%), linear-gradient(0deg, var(--bg) 0%, transparent 30%); }
 .hero-container { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; padding-bottom: 72px; }
 .hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: rgba(232,185,35,.1); border: 1px solid rgba(232,185,35,.35); color: var(--gold-2); font-size: .85rem; font-weight: 600; margin-bottom: 24px; }
