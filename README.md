@@ -5,7 +5,7 @@
 
 İçerik ve fiyatlar: `lib/data.js` (eğitmen, telefon, adres, saatlik ücret, indirimler, SSS, drill'ler).
 
-Bölümler: Navbar · Hero · Kurslar · Abonelik · Eğitmen · Seviye Testi · Video Dersler · Antrenmanlar · (Yorumlar) · SSS · Rezervasyon · Footer.
+Bölümler: Navbar · Hero · Kurslar · Abonelik · Eğitmen · Seviye Testi · Video Dersler · (Yorumlar) · SSS · Rezervasyon · Footer.
 Kurs kartı, abonelik ve seviye testindeki butonlar rezervasyon formundaki paketi otomatik seçer (`lib/pick.js`).
 
 Yorumlar bölümü: `lib/data.js` içindeki örnek yorumlar `ornek: true` olduğu için gizli. Gerçek (izinli) öğrenci yorumu girip `ornek` alanını silince bölüm kendiliğinden açılır.

@@ -38,7 +38,6 @@ export default function Navbar() {
           <a href="/abonelik" className="nav-link">Abonelik</a>
           <a href="/#salon" className="nav-link">Salon</a>
           <a href="/#online" className="nav-link">Video Dersler</a>
-          <a href="/#drills" className="nav-link">Antrenmanlar</a>
           <a href="/#sss" className="nav-link">SSS</a>
         </nav>
 
@@ -86,7 +85,6 @@ export default function Navbar() {
             <a href="/abonelik" onClick={() => setMobileOpen(false)}>⭐ Aylık VIP Abonelik</a>
             <a href="/#salon" onClick={() => setMobileOpen(false)}>🏆 Salon</a>
             <a href="/#online" onClick={() => setMobileOpen(false)}>▶️ Online Video Arşivi</a>
-            <a href="/#drills" onClick={() => setMobileOpen(false)}>📋 Antrenman Egzersizleri</a>
             <a href="/#test" onClick={() => setMobileOpen(false)}>🧭 Seviye Belirleme Testi</a>
             <a href="/#sss" onClick={() => setMobileOpen(false)}>❓ Sık Sorulan Sorular</a>
             <button className="mobile-auth-btn" onClick={() => { setMobileOpen(false); user ? openAccount() : openAuth("giris"); }}>

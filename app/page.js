@@ -3,7 +3,6 @@ import Hero from "@/components/Hero";
 import Instructor from "@/components/Instructor";
 import LevelQuiz from "@/components/LevelQuiz";
 import VideoLessons from "@/components/VideoLessons";
-import Drills from "@/components/Drills";
 import Testimonials from "@/components/Testimonials";
 import Faq from "@/components/Faq";
 import BookingForm from "@/components/BookingForm";
@@ -18,7 +17,6 @@ export default function Home() {
         <Hero />
         <Instructor />
         <VideoLessons />
-        <Drills />
         <Testimonials />
         <Faq />
         <BookingForm />
