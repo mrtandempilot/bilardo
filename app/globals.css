@@ -702,3 +702,5 @@ body:has(.news-ticker) .legal { padding-top: calc(var(--nav-h) + var(--ticker-h)
   .nt-label span, .nt-label { font-size: .68rem; padding: 0 10px; }
   .nt-src { display: none; }
 }
+.nt-umb { padding: 1px 7px; border-radius: 6px; background: #1f4f7a; color: #fff; font-weight: 800; font-size: .7rem; letter-spacing: .06em; }
+.nt-when { color: var(--gold); font-weight: 700; font-size: .78rem; }

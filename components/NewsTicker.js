@@ -13,9 +13,10 @@ export default async function NewsTicker() {
     news.map((n, i) => (
       <li key={`${dup}-${i}`} aria-hidden={dup ? "true" : undefined}>
         <a href={n.link} target="_blank" rel="noopener noreferrer nofollow" tabIndex={dup ? -1 : undefined}>
-          {n.date && <time dateTime={n.date}>{kisaTarih(n.date)}</time>}
+          {n.umb ? <span className="nt-umb">UMB</span> : null}
+          {n.when ? <span className="nt-when">{n.when}</span> : n.date && <time dateTime={n.date}>{kisaTarih(n.date)}</time>}
           <span className="nt-title">{n.title}</span>
-          {n.source && <span className="nt-src">{n.source}</span>}
+          {n.source && !n.umb && <span className="nt-src">{n.source}</span>}
         </a>
       </li>
     ));
