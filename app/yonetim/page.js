@@ -242,6 +242,11 @@ function Uyeler({ uyeler, aboneler, aboneYap, yenile, setHata }) {
     const { error } = await supabase.from("aboneler").delete().eq("email", a.email);
     if (error) setHata("Abonelik silinemedi."); else yenile();
   }
+  async function uyeyiSil(u) {
+    if (!window.confirm(`${u.email} üyeliği tamamen silinsin mi? Hesabı ve varsa aboneliği silinir, geri alınamaz.`)) return;
+    const { error } = await supabase.rpc("admin_uye_sil", { p_email: u.email });
+    if (error) setHata(error.message.includes("Yönetici") ? "Yönetici hesabı silinemez." : "Üye silinemedi."); else yenile();
+  }
   const aboneMap = useMemo(() => Object.fromEntries(aboneler.map((a) => [a.email, a])), [aboneler]);
   return (
     <div className="yt-stack">
@@ -262,6 +267,7 @@ function Uyeler({ uyeler, aboneler, aboneYap, yenile, setHata }) {
                 <div className="yt-row-actions">
                   <button className="yt-icon-btn" onClick={() => aboneYap(u, a)}><Crown size={16} /> <span>{a ? "Aboneliği düzenle" : "Abone yap"}</span></button>
                   {a && <button className="yt-icon-btn danger" onClick={() => aboneligiSil(a)} title="Aboneliği sil"><Trash2 size={16} /> <span>Aboneliği sil</span></button>}
+                  <button className="yt-icon-btn danger" onClick={() => uyeyiSil(u)} title="Üyeyi sil"><Trash2 size={16} /> <span>Üyeyi sil</span></button>
                 </div>
               </li>
             );
