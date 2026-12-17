@@ -49,6 +49,8 @@ export default function Navbar() {
           <a href="/#salon" className="nav-link">Salon</a>
           <a href="/#yorumlar" className="nav-link">Yorumlar</a>
           <a href="/#konum" className="nav-link">Konum</a>
+          <a href="/duyurular" className="nav-link">Duyurular</a>
+          <a href="/canli" className="nav-link nav-live"><span className="live-dot" /> Canlı</a>
           <div className="nav-drop">
             <a href="/kurslar" className="nav-link">Dersler <ChevronDown size={15} /></a>
             <div className="nav-drop-menu">
@@ -95,6 +97,8 @@ export default function Navbar() {
             <a href="/#salon" onClick={() => setMobileOpen(false)}>🏆 Salon</a>
             <a href="/#yorumlar" onClick={() => setMobileOpen(false)}>⭐ Google Yorumları</a>
             <a href="/#konum" onClick={() => setMobileOpen(false)}>📍 Konum & Yol Tarifi</a>
+            <a href="/duyurular" onClick={() => setMobileOpen(false)}>📣 Duyurular</a>
+            <a href="/canli" onClick={() => setMobileOpen(false)}>🔴 Canlı Yayın</a>
             <a href="/kurslar" onClick={() => setMobileOpen(false)}>🎓 Dersler & Kurslar</a>
             <a href="/abonelik" onClick={() => setMobileOpen(false)}>💳 Aylık Abonelik</a>
             <button className="mobile-auth-btn" onClick={() => { setMobileOpen(false); user ? openAccount() : openAuth("giris"); }}>

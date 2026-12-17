@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   LayoutDashboard, Inbox, Users, Crown, Phone, MessageCircle, Trash2, RefreshCw,
-  CalendarPlus, ArrowLeft, LogOut, Search, StickyNote, TrendingUp, Clock,
+  CalendarPlus, ArrowLeft, LogOut, Search, StickyNote, TrendingUp, Clock, Megaphone, Pin, Eye, EyeOff,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/components/AuthProvider";
@@ -266,6 +266,67 @@ function Uyeler({ uyeler, aboneler, aboneYap }) {
   );
 }
 
+function Duyurular({ duyurular, yenile, setHata }) {
+  const bos = { baslik: "", metin: "", sabit: false };
+  const [f, setF] = useState(bos);
+  const [busy, setBusy] = useState(false);
+
+  async function ekle(e) {
+    e.preventDefault();
+    setBusy(true);
+    const { error } = await supabase.from("duyurular").insert({ baslik: f.baslik.trim(), metin: f.metin.trim() || null, sabit: f.sabit });
+    setBusy(false);
+    if (error) return setHata("Duyuru eklenemedi: " + error.message);
+    setF(bos);
+    yenile();
+  }
+  async function guncelle(id, alan) {
+    const { error } = await supabase.from("duyurular").update(alan).eq("id", id);
+    if (error) setHata("Güncellenemedi."); else yenile();
+  }
+  async function sil(d) {
+    if (!window.confirm(`"${d.baslik}" duyurusu silinsin mi?`)) return;
+    const { error } = await supabase.from("duyurular").delete().eq("id", d.id);
+    if (error) setHata("Silinemedi."); else yenile();
+  }
+
+  return (
+    <div className="yt-stack">
+      <form className="yt-card yt-form" onSubmit={ekle}>
+        <h3><Megaphone size={18} /> Yeni duyuru</h3>
+        <p className="yt-muted">Eklenen duyuru 1 dakika içinde ana sayfada ve Duyurular sayfasında görünür. Sabitlenen duyuru en üstte durur.</p>
+        <label style={{ width: "100%" }}>Başlık<input required minLength={2} maxLength={140} value={f.baslik} onChange={(e) => setF({ ...f, baslik: e.target.value })} placeholder="Örn. Cumartesi 3 bant turnuvası" /></label>
+        <label style={{ width: "100%" }}>Metin<textarea rows={3} maxLength={2000} value={f.metin} onChange={(e) => setF({ ...f, metin: e.target.value })} placeholder="İsteğe bağlı ayrıntı" /></label>
+        <label className="yt-check"><input type="checkbox" checked={f.sabit} onChange={(e) => setF({ ...f, sabit: e.target.checked })} /> En üste sabitle</label>
+        <button className="btn btn-gold" disabled={busy}>{busy ? "Ekleniyor…" : "Duyuruyu yayınla"}</button>
+      </form>
+
+      {duyurular.length === 0 ? <p className="yt-empty yt-card">Henüz duyuru yok.</p> : (
+        <ul className="yt-list">
+          {duyurular.map((d) => (
+            <li key={d.id} className={`yt-row ${d.aktif ? "" : "is-off"}`}>
+              <div className="yt-row-main">
+                <div className="yt-row-top">
+                  <strong>{d.baslik}</strong>
+                  {d.sabit && <span className="yt-badge st-yeni"><Pin size={12} /> Sabit</span>}
+                  {!d.aktif && <span className="yt-badge st-iptal">Gizli</span>}
+                  <span className="yt-muted"><Clock size={13} /> {tarih(d.created_at, true)}</span>
+                </div>
+                {d.metin && <p className="yt-paket">{d.metin}</p>}
+              </div>
+              <div className="yt-row-actions">
+                <button className="yt-icon-btn" onClick={() => guncelle(d.id, { sabit: !d.sabit })} title="Sabitle"><Pin size={16} /> <span>{d.sabit ? "Sabitten çıkar" : "Sabitle"}</span></button>
+                <button className="yt-icon-btn" onClick={() => guncelle(d.id, { aktif: !d.aktif })} title="Göster/gizle">{d.aktif ? <EyeOff size={16} /> : <Eye size={16} />} <span>{d.aktif ? "Gizle" : "Yayınla"}</span></button>
+                <button className="yt-icon-btn danger" onClick={() => sil(d)} title="Sil"><Trash2 size={16} /></button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 /* ---------------- Sayfa ---------------- */
 
 const SEKMELER = [
@@ -273,24 +334,26 @@ const SEKMELER = [
   ["talepler", "Talepler", Inbox],
   ["aboneler", "Aboneler", Crown],
   ["uyeler", "Üyeler", Users],
+  ["duyurular", "Duyurular", Megaphone],
 ];
 
 export default function Yonetim() {
   const { user, ready, isAdmin, openAuth, signOut } = useAuth();
   const [tab, setTab] = useState("ozet");
-  const [veri, setVeri] = useState({ talepler: [], aboneler: [], uyeler: [] });
+  const [veri, setVeri] = useState({ talepler: [], aboneler: [], uyeler: [], duyurular: [] });
   const [yukleniyor, setYukleniyor] = useState(true);
   const [hata, setHata] = useState("");
   const [taslak, setTaslak] = useState({ email: "", ad: "", paket: PAKETLER[0], bitis: ayEkle() });
 
   const yenile = useCallback(async () => {
-    const [t, a, u] = await Promise.all([
+    const [t, a, u, d] = await Promise.all([
       supabase.from("rezervasyonlar").select("*").order("created_at", { ascending: false }),
       supabase.from("aboneler").select("*"),
       supabase.rpc("admin_uyeler"),
+      supabase.from("duyurular").select("*").order("sabit", { ascending: false }).order("created_at", { ascending: false }),
     ]);
     if (t.error || a.error || u.error) setHata("Veriler alınamadı. Sayfayı yenileyip tekrar dene.");
-    setVeri({ talepler: t.data || [], aboneler: a.data || [], uyeler: u.data || [] });
+    setVeri({ talepler: t.data || [], aboneler: a.data || [], uyeler: u.data || [], duyurular: d.data || [] });
     setYukleniyor(false);
   }, []);
 
@@ -362,6 +425,7 @@ export default function Yonetim() {
             {tab === "ozet" && <Ozet {...veri} git={setTab} />}
             {tab === "talepler" && <Talepler talepler={veri.talepler} yenile={yenile} setHata={setHata} />}
             {tab === "aboneler" && <Aboneler aboneler={veri.aboneler} yenile={yenile} setHata={setHata} taslak={taslak} setTaslak={setTaslak} />}
+            {tab === "duyurular" && <Duyurular duyurular={veri.duyurular} yenile={yenile} setHata={setHata} />}
             {tab === "uyeler" && (
               <Uyeler uyeler={veri.uyeler} aboneler={veri.aboneler}
                 aboneYap={(u, a) => { setTaslak(a ? { email: a.email, ad: a.ad || "", paket: a.paket, bitis: a.bitis } : { email: u.email, ad: u.ad || "", paket: PAKETLER[0], bitis: ayEkle() }); setTab("aboneler"); }} />

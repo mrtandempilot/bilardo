@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import NewsTicker from "@/components/NewsTicker";
 import Hero from "@/components/Hero";
+import Announcements from "@/components/Announcements";
 import Tables from "@/components/Tables";
 import Salon from "@/components/Instructor";
 import Testimonials from "@/components/Testimonials";
@@ -11,6 +12,8 @@ import Footer from "@/components/Footer";
 import { salonFaqs } from "@/lib/data";
 import { structuredData } from "@/lib/seo";
 
+export const revalidate = 60;
+
 export default function Home() {
   return (
     <>
@@ -18,6 +21,7 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <Announcements />
         <Salon />
         <Tables />
         <Testimonials />
