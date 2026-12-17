@@ -37,8 +37,9 @@ export default function Navbar() {
           </div>
           <div className="brand-text">
             <span className="brand-main">Fethiye Bilardo</span>
-            <span className="brand-sub">Akademi & Masterclass</span>
+            <span className="brand-sub">Akademi</span>
           </div>
+          <span className="brand-divider" aria-hidden="true" />
         </a>
 
         {/* Desktop Links */}

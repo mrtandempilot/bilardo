@@ -1,9 +1,11 @@
-import { Archivo } from "next/font/google";
+import { Archivo, Poppins, Great_Vibes } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/data";
 import AuthProvider from "@/components/AuthProvider";
 
 const archivo = Archivo({ subsets: ["latin", "latin-ext"], axes: ["wdth"], display: "swap" });
+const poppins = Poppins({ subsets: ["latin", "latin-ext"], weight: ["500", "600", "700", "800", "900"], style: ["normal", "italic"], display: "swap", variable: "--font-poppins" });
+const script = Great_Vibes({ subsets: ["latin", "latin-ext"], weight: "400", display: "swap", variable: "--font-script" });
 
 const title = "Fethiye Bilardo Salonu – 8 Masa, Saati 300 TL | Fethiye Bilardo Akademisi";
 const description =
@@ -35,7 +37,7 @@ export const viewport = { themeColor: "#08110D" };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="tr" className={archivo.className}>
+    <html lang="tr" className={`${archivo.className} ${poppins.variable} ${script.variable}`}>
       <body><AuthProvider>{children}</AuthProvider></body>
     </html>
   );
