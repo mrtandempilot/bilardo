@@ -1,4 +1,4 @@
-import { Phone, MessageCircle, MapPin, Mail, Camera, CirclePlay } from "lucide-react";
+import { Phone, MessageCircle, MapPin, Mail, Camera } from "lucide-react";
 import { site } from "@/lib/data";
 
 export default function Footer() {
@@ -11,8 +11,7 @@ export default function Footer() {
           <p>{site.tagline}</p>
           <p>4 Amerikan ve 4 adet 3 bant masa · masa saati {site.tableHourly} TL. Birebir bilardo dersi de veriyoruz.</p>
           <p className="foot-social">
-            <a href={site.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Camera size={16} /> Instagram</a>
-            <a href={site.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube"><CirclePlay size={16} /> YouTube</a>
+            <a href={site.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Camera size={16} /> @fethiyebilardoakademi</a>
           </p>
         </div>
         <div>
