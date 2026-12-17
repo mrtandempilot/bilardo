@@ -4,7 +4,7 @@ import { X, Mail, Lock, LogOut, Star, CalendarDays, CheckCircle2, LayoutDashboar
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/components/AuthProvider";
 import { pickPackage } from "@/lib/pick";
-import { subscriptions, subLabel } from "@/lib/data";
+import { subscriptions, subLabel, masaWhatsApp } from "@/lib/data";
 
 const HATALAR = {
   gecersiz_eposta: "Geçerli bir e-posta adresi gir.",
@@ -53,8 +53,8 @@ function Hesap() {
           </>
         ) : (
           <>
-            <p className="auth-sub-title">Aktif aboneliğin yok</p>
-            <p>Abone olunca video arşivinin tamamı bu hesapla açılır.</p>
+            <p className="auth-sub-title"><CheckCircle2 size={18} /> Hesabın hazır</p>
+            <p>Masanı WhatsApp’tan hemen ayırtabilirsin.</p>
           </>
         )}
       </div>
@@ -63,14 +63,16 @@ function Hesap() {
         {isAdmin && <a href="/yonetim" className="btn btn-ghost btn-block"><LayoutDashboard size={16} /> Yönetim paneli</a>}
         {aktifAbone ? (
           <a href="/kurslar#online" className="btn btn-gold btn-block" onClick={closeModal}>Video derslere git</a>
-        ) : (
+        ) : abonelik ? (
           <button className="btn btn-gold btn-block" onClick={() => { closeModal(); pickPackage(subLabel(subscriptions[0])); }}>
-            {abonelik ? "Aboneliği yenile" : "Abone ol"}
+            Aboneliği yenile
           </button>
+        ) : (
+          <a href={masaWhatsApp()} target="_blank" rel="noopener noreferrer" className="btn btn-gold btn-block" onClick={closeModal}>Masa Ayırt</a>
         )}
         <button className="btn btn-ghost btn-block" onClick={signOut}><LogOut size={16} /> Çıkış yap</button>
       </div>
-      <p className="auth-fine">Ödemeni yaptıktan sonra abonelik bu e-posta adresine tanımlanır.</p>
+      {abonelik && <p className="auth-fine">Ödemeni yaptıktan sonra abonelik bu e-posta adresine tanımlanır.</p>}
     </div>
   );
 }
@@ -144,7 +146,7 @@ export default function AuthModal({ mode, setMode }) {
               <div className="logo-ball-icon"><span className="logo-cue-ring"></span><span className="logo-dot"></span></div>
               <div>
                 <h3>{kayit ? "Üye ol" : "Tekrar hoş geldin"}</h3>
-                <p>{kayit ? "Hesap aç, aboneliğin ve video derslerin tek yerde olsun." : "Hesabına gir, video derslerine devam et."}</p>
+                <p>{kayit ? "Hesap aç, rezervasyonların ve derslerin tek yerde olsun." : "Hesabına gir, video derslerine devam et."}</p>
               </div>
             </div>
 
