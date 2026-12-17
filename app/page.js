@@ -21,13 +21,13 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <Announcements />
         <Salon />
         <Tables />
         <Testimonials />
         <Location />
         <Faq items={salonFaqs} />
         <LessonsTeaser />
+        <Announcements />
       </main>
       <Footer />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData()) }} />
