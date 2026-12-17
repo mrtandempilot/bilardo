@@ -1,9 +1,9 @@
 import { getDuyurular } from "@/lib/announcements";
 import DuyuruBarClient from "./DuyuruBarClient";
 
-// En üstteki duyuru şeridi: yalnızca sabitlenmiş bir duyuru varsa görünür
+// En üstteki duyuru şeridi: sabitlenmiş duyurular sırayla döner; sabit yoksa görünmez
 export default async function DuyuruBar() {
-  const [d] = await getDuyurular(1);
-  if (!d || !d.sabit) return null;
-  return <DuyuruBarClient id={d.id} baslik={d.baslik} />;
+  const sabitler = (await getDuyurular(20)).filter((d) => d.sabit).map((d) => ({ id: d.id, baslik: d.baslik }));
+  if (!sabitler.length) return null;
+  return <DuyuruBarClient items={sabitler} />;
 }
