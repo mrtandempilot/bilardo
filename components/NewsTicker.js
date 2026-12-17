@@ -1,11 +1,21 @@
 import { Newspaper } from "lucide-react";
 import { getCaromNews } from "@/lib/news";
+import DuyuruBar from "./DuyuruBar";
 
 const kisaTarih = (iso) =>
   iso ? new Date(iso).toLocaleDateString("tr-TR", { day: "numeric", month: "short", timeZone: "Europe/Istanbul" }) : "";
 
-// Sayfanın en üstünde kayan 3 bant haber şeridi
-export default async function NewsTicker() {
+// Sayfanın en üstü: sabit duyuru şeridi + kayan 3 bant haber şeridi
+export default function NewsTicker() {
+  return (
+    <>
+      <DuyuruBar />
+      <Ticker />
+    </>
+  );
+}
+
+async function Ticker() {
   const news = await getCaromNews();
   if (news.length < 3) return null;
 
