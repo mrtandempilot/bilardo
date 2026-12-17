@@ -925,7 +925,7 @@ body:has(.news-ticker) .legal, body:has(.duyuru-bar:not([hidden])) .legal { padd
 .lang-switch a.on { background: #F2B90F; color: #1A1204; }
 .lang-switch-mobile { align-self: flex-start; margin-bottom: 6px; }
 /* Rusça: Kiril destekli yazı tipi */
-.lang-ru { --font-poppins: var(--font-cyr); font-family: var(--font-cyr), system-ui, sans-serif; }
+.lang-ru { --font-poppins: var(--font-cyr); --font-script: var(--font-script-cyr); font-family: var(--font-cyr), system-ui, sans-serif; }
 
 .lang-cur { display: inline-flex; align-items: center; gap: 5px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 999px; background: rgba(0,0,0,.25); color: #EEF2EE; font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; }
 .lang-cur:hover { border-color: #F2B90F; }

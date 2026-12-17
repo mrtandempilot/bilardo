@@ -1,4 +1,4 @@
-import { Archivo, Poppins, Great_Vibes, Montserrat } from "next/font/google";
+import { Archivo, Poppins, Great_Vibes, Montserrat, Marck_Script } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/data";
 import AuthProvider from "@/components/AuthProvider";
@@ -7,8 +7,9 @@ import { languageAlternates } from "@/lib/i18n";
 const archivo = Archivo({ subsets: ["latin", "latin-ext"], axes: ["wdth"], display: "swap" });
 // Rusça sayfalar için (Archivo/Poppins Kiril harf içermiyor); yalnızca /ru sayfalarında kullanılır
 const cyr = Montserrat({ subsets: ["latin", "latin-ext", "cyrillic"], weight: ["400", "500", "600", "700", "800", "900"], style: ["normal", "italic"], display: "swap", variable: "--font-cyr", preload: false });
+const scriptCyr = Marck_Script({ subsets: ["cyrillic", "latin"], weight: "400", display: "swap", variable: "--font-script-cyr", preload: false });
 const poppins = Poppins({ subsets: ["latin", "latin-ext"], weight: ["500", "600", "700", "800", "900"], style: ["normal", "italic"], display: "swap", variable: "--font-poppins" });
-const script = Great_Vibes({ subsets: ["latin", "latin-ext", "cyrillic"], weight: "400", display: "swap", variable: "--font-script" });
+const script = Great_Vibes({ subsets: ["latin", "latin-ext"], weight: "400", display: "swap", variable: "--font-script" });
 
 const title = "Fethiye Bilardo Salonu – 8 Masa, Saati 300 TL | Fethiye Bilardo Akademisi";
 const description =
@@ -40,7 +41,7 @@ export const viewport = { themeColor: "#08110D" };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="tr" className={`${archivo.className} ${poppins.variable} ${script.variable} ${cyr.variable}`}>
+    <html lang="tr" className={`${archivo.className} ${poppins.variable} ${script.variable} ${cyr.variable} ${scriptCyr.variable}`}>
       <body><AuthProvider>{children}</AuthProvider></body>
     </html>
   );
