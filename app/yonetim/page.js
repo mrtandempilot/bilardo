@@ -225,7 +225,7 @@ function Aboneler({ aboneler, yenile, setHata, taslak, setTaslak }) {
                 <div className="yt-row-actions">
                   <button className="yt-icon-btn" onClick={() => uzat(a)} title="1 ay uzat"><RefreshCw size={16} /> <span>+1 ay</span></button>
                   <button className="yt-icon-btn" onClick={() => setTaslak({ email: a.email, ad: a.ad || "", paket: a.paket, bitis: a.bitis })} title="Düzenle">Düzenle</button>
-                  <button className="yt-icon-btn danger" onClick={() => sil(a)} title="Sil"><Trash2 size={16} /></button>
+                  <button className="yt-icon-btn danger" onClick={() => sil(a)} title="Aboneliği sil"><Trash2 size={16} /> <span>Sil</span></button>
                 </div>
               </li>
             );
@@ -236,7 +236,12 @@ function Aboneler({ aboneler, yenile, setHata, taslak, setTaslak }) {
   );
 }
 
-function Uyeler({ uyeler, aboneler, aboneYap }) {
+function Uyeler({ uyeler, aboneler, aboneYap, yenile, setHata }) {
+  async function aboneligiSil(a) {
+    if (!window.confirm(`${a.email} aboneliği silinsin mi? Üyelik hesabı kalır.`)) return;
+    const { error } = await supabase.from("aboneler").delete().eq("email", a.email);
+    if (error) setHata("Abonelik silinemedi."); else yenile();
+  }
   const aboneMap = useMemo(() => Object.fromEntries(aboneler.map((a) => [a.email, a])), [aboneler]);
   return (
     <div className="yt-stack">
@@ -256,6 +261,7 @@ function Uyeler({ uyeler, aboneler, aboneYap }) {
                 </div>
                 <div className="yt-row-actions">
                   <button className="yt-icon-btn" onClick={() => aboneYap(u, a)}><Crown size={16} /> <span>{a ? "Aboneliği düzenle" : "Abone yap"}</span></button>
+                  {a && <button className="yt-icon-btn danger" onClick={() => aboneligiSil(a)} title="Aboneliği sil"><Trash2 size={16} /> <span>Aboneliği sil</span></button>}
                 </div>
               </li>
             );
@@ -427,7 +433,7 @@ export default function Yonetim() {
             {tab === "aboneler" && <Aboneler aboneler={veri.aboneler} yenile={yenile} setHata={setHata} taslak={taslak} setTaslak={setTaslak} />}
             {tab === "duyurular" && <Duyurular duyurular={veri.duyurular} yenile={yenile} setHata={setHata} />}
             {tab === "uyeler" && (
-              <Uyeler uyeler={veri.uyeler} aboneler={veri.aboneler}
+              <Uyeler uyeler={veri.uyeler} aboneler={veri.aboneler} yenile={yenile} setHata={setHata}
                 aboneYap={(u, a) => { setTaslak(a ? { email: a.email, ad: a.ad || "", paket: a.paket, bitis: a.bitis } : { email: u.email, ad: u.ad || "", paket: PAKETLER[0], bitis: ayEkle() }); setTab("aboneler"); }} />
             )}
           </>
