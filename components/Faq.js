@@ -1,4 +1,9 @@
-export default function Faq({ items, title = "Sık sorulan", accent = "sorular" }) {
+import { dict } from "@/lib/i18n";
+
+export default function Faq({ items, lang = "tr", title, accent }) {
+  const t = dict(lang).faq;
+  title = title ?? t.title;
+  accent = accent ?? t.accent;
   const faqs = items;
   const jsonLd = {
     "@context": "https://schema.org",
@@ -10,7 +15,7 @@ export default function Faq({ items, title = "Sık sorulan", accent = "sorular" 
     <section id="sss" className="section">
       <div className="wrap faq-wrap">
         <div className="section-head">
-          <span className="eyebrow">SSS</span>
+          <span className="eyebrow">{t.eyebrow}</span>
           <h2 className="section-title">{title} <span className="text-gold">{accent}</span></h2>
         </div>
         <div className="faq-list">

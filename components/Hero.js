@@ -1,4 +1,4 @@
-import { site, masaWhatsApp } from "@/lib/data";
+import { dict, waLink } from "@/lib/i18n";
 import { ChevronRight, Coins, Clock, Trophy } from "lucide-react";
 
 function TableIcon() {
@@ -20,42 +20,44 @@ function WhatsAppIcon() {
   );
 }
 
-const features = [
-  { icon: <Coins size={46} strokeWidth={1.8} />, text: [`${site.tableHourly} TL`, "/ Saat"] },
-  { icon: <Clock size={46} strokeWidth={2.2} />, text: [`${site.opens} – ${site.closes}`, "Arası"] },
-  { icon: <TableIcon />, text: ["4 Amerikan", "Bilardo Masası"] },
-  { icon: <TableIcon />, text: ["4 Üç Bant", "Turnuva Masası"] },
-  { icon: <Trophy size={46} strokeWidth={1.8} />, text: ["Profesyonel", "Ortam"] },
+const ICONS = [
+  <Coins key="c" size={46} strokeWidth={1.8} />,
+  <Clock key="k" size={46} strokeWidth={2.2} />,
+  <TableIcon key="t1" />,
+  <TableIcon key="t2" />,
+  <Trophy key="p" size={46} strokeWidth={1.8} />,
 ];
 
-export default function Hero() {
+export default function Hero({ lang = "tr" }) {
+  const t = dict(lang).hero;
+  const features = t.features.map((text, i) => ({ icon: ICONS[i], text }));
   return (
-    <section className="hero3">
+    <section className={`hero3 hero3-${lang}`}>
       <div className="hero3-bg" aria-hidden="true" />
       <div className="wrap hero3-inner">
-        <p className="hero3-script">Bilardo Keyfinin Adresi</p>
+        <p className="hero3-script">{t.script}</p>
 
         <h1 className="hero3-title">
-          <span className="sr-only">Fethiye Bilardo Salonu – </span>
-          <span className="l1">Masan Seni</span>
-          <span className="l2">Bekliyor,</span>
-          <span className="l3">Hemen Yerini Ayırt!</span>
+          <span className="sr-only">{t.sr}</span>
+          <span className="l1">{t.l1}</span>
+          <span className="l2">{t.l2}</span>
+          <span className="l3">{t.l3}</span>
         </h1>
         <svg className="hero3-swoosh" viewBox="0 0 760 40" preserveAspectRatio="none" aria-hidden="true">
           <path d="M4 36 C 220 6, 520 2, 756 22 C 520 12, 230 16, 4 36 Z" fill="#F2B90F" />
         </svg>
 
         <p className="hero3-desc">
-          Arkadaşlarını topla, sana en uygun masayı seç<br />
-          ve bilardo keyfine hemen başla!
+          {t.desc[0]}<br />
+          {t.desc[1]}
         </p>
 
         <div className="hero3-buttons">
-          <a href={masaWhatsApp()} target="_blank" rel="noopener noreferrer" className="hero3-btn hero3-btn-gold">
-            <WhatsAppIcon /> WhatsApp’tan Rezervasyon <ChevronRight size={20} strokeWidth={3} />
+          <a href={waLink(lang)} target="_blank" rel="noopener noreferrer" className="hero3-btn hero3-btn-gold">
+            <WhatsAppIcon /> {t.wa} <ChevronRight size={20} strokeWidth={3} />
           </a>
           <a href="#masalar" className="hero3-btn hero3-btn-outline">
-            Masaları İncele <ChevronRight size={20} strokeWidth={3} />
+            {t.see} <ChevronRight size={20} strokeWidth={3} />
           </a>
         </div>
       </div>

@@ -1,7 +1,11 @@
 import { MapPin, Clock, Coffee, Users, MessageCircle, Phone } from "lucide-react";
-import { site, masaWhatsApp } from "@/lib/data";
+import { site } from "@/lib/data";
+import { dict, waLink } from "@/lib/i18n";
 
-export default function Salon() {
+const FICONS = [Coffee, Users, Clock, MapPin];
+
+export default function Salon({ lang = "tr" }) {
+  const t = dict(lang).salon;
   return (
     <section id="salon" className="section">
       <div className="wrap instructor-grid">
@@ -9,71 +13,55 @@ export default function Salon() {
           <div className="instructor-media">
           <img
             src="/img/salon-genel.jpg"
-            alt="Fethiye Bilardo Akademi salonu – Amerikan pool ve 3 bant masaları"
+            alt={t.alts[0]}
             className="instructor-img"
             loading="lazy"
           />
           <div className="instructor-action-badge">
             <img
               src="/img/salon-masa.jpg"
-              alt="Fethiye Bilardo Akademi – Zeri Tournament 3 bant masası"
+              alt={t.alts[1]}
               className="instructor-img-sm"
               loading="lazy"
             />
-            <span className="action-tag">🎱 Turnuva masaları</span>
+            <span className="action-tag">{t.tag}</span>
           </div>
           </div>
           <ul className="salon-strip">
-            <li><img src="/img/salon-giris.jpg" alt="Fethiye Bilardo Akademi girişi, Taşyaka" loading="lazy" /></li>
-            <li><img src="/img/salon-kupalar.jpg" alt="Salondaki kupa ve ödül köşesi" loading="lazy" /></li>
-            <li><img src="/img/salon-masalar.jpg" alt="Salondaki bilardo masaları" loading="lazy" /></li>
+            <li><img src="/img/salon-giris.jpg" alt={t.alts[2]} loading="lazy" /></li>
+            <li><img src="/img/salon-kupalar.jpg" alt={t.alts[3]} loading="lazy" /></li>
+            <li><img src="/img/salon-masalar.jpg" alt={t.alts[4]} loading="lazy" /></li>
           </ul>
         </div>
 
         <div>
-          <span className="eyebrow">Fethiye Bilardo Akademisi</span>
-          <h2 className="section-title">Bilardo tutkunları için <span className="text-gold">doğru adres</span></h2>
-          <p className="instructor-bio">{site.salonIntro}</p>
+          <span className="eyebrow">{t.eyebrow}</span>
+          <h2 className="section-title">{t.title[0]}<span className="text-gold">{t.title[1]}</span></h2>
+          <p className="instructor-bio">{t.intro}</p>
 
           <ul className="feature-list">
-            <li>
-              <span className="feature-icon"><Coffee size={20} /></span>
-              <div>
-                <strong>Çay, kahve ve atıştırmalık</strong>
-                <span>Soğuk ve sıcak içecekler, tost. Oyun aralarında bekleme alanında dinlen.</span>
-              </div>
-            </li>
-            <li>
-              <span className="feature-icon"><Users size={20} /></span>
-              <div>
-                <strong>Aileyle, arkadaşlarla</strong>
-                <span>Masalar arası geniş, ortam sakin; eşinle, çocuklarınla rahatça gelebilirsin.</span>
-              </div>
-            </li>
-            <li>
-              <span className="feature-icon"><Clock size={20} /></span>
-              <div>
-                <strong>Her gün açık</strong>
-                <span>{site.workingHours}</span>
-              </div>
-            </li>
-            <li>
-              <span className="feature-icon"><MapPin size={20} /></span>
-              <div>
-                <strong>Salon</strong>
-                <span>{site.address}</span>
-              </div>
-            </li>
+            {t.features.map(([title, text], i) => {
+              const Icon = FICONS[i];
+              return (
+                <li key={title}>
+                  <span className="feature-icon"><Icon size={20} /></span>
+                  <div>
+                    <strong>{title}</strong>
+                    <span>{text}</span>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
 
           <div className="coach-cta-row">
             <a
-              href={masaWhatsApp()}
+              href={waLink(lang)}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-gold"
             >
-              <MessageCircle size={18} /> Masa Ayırt
+              <MessageCircle size={18} /> {t.book}
             </a>
             <a
               href={`tel:${site.phone.replace(/[^0-9+]/g, "")}`}

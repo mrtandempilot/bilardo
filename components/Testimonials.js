@@ -1,5 +1,6 @@
 import { Star, Quote, ExternalLink } from "lucide-react";
 import { googleReviews, googleRating } from "@/lib/data";
+import { dict, locale } from "@/lib/i18n";
 
 function GoogleG() {
   return (
@@ -15,39 +16,41 @@ function GoogleG() {
 const initials = (n) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toLocaleUpperCase("tr");
 
 // Google Haritalar'daki gerçek yorumlar (lib/data.js → googleReviews)
-export default function Testimonials() {
+export default function Testimonials({ lang = "tr" }) {
   if (!googleReviews.length) return null;
-  const { score, count, url, asOf } = googleRating;
+  const t = dict(lang).reviews;
+  const { score, count, url } = googleRating;
+  const puan = score.toLocaleString(locale(lang));
 
   return (
     <section id="yorumlar" className="section">
       <div className="wrap">
         <div className="testi-head">
           <div className="section-head">
-            <span className="eyebrow">Google yorumları</span>
-            <h2 className="section-title">Gelenler <span className="text-gold">ne diyor?</span></h2>
+            <span className="eyebrow">{t.eyebrow}</span>
+            <h2 className="section-title">{t.title[0]}<span className="text-gold">{t.title[1]}</span></h2>
           </div>
-          <a className="g-badge" href={url} target="_blank" rel="noopener noreferrer" aria-label={`Google'da ${score} puan, ${count} yorum`}>
+          <a className="g-badge" href={url} target="_blank" rel="noopener noreferrer" aria-label={t.badge(puan, count)}>
             <GoogleG />
-            <span className="g-score">{score.toLocaleString("tr-TR")}</span>
+            <span className="g-score">{puan}</span>
             <span className="g-meta">
               <span className="g-stars" aria-hidden="true">{Array.from({ length: 5 }).map((_, i) => <Star key={i} size={14} fill="currentColor" />)}</span>
-              <span>{count} Google yorumu</span>
+              <span>{t.count(count)}</span>
             </span>
           </a>
         </div>
 
         <ul className="testi-grid">
-          {googleReviews.map((t) => (
-            <li key={t.name} className="testi-card">
+          {googleReviews.map((r, idx) => (
+            <li key={r.name} className="testi-card">
               <Quote size={26} className="testi-quote" />
-              <div className="stars" aria-label={`${t.stars} yıldız`}>
-                {Array.from({ length: t.stars }).map((_, i) => <Star key={i} size={15} fill="currentColor" />)}
+              <div className="stars" aria-label={t.stars(r.stars)}>
+                {Array.from({ length: r.stars }).map((_, i) => <Star key={i} size={15} fill="currentColor" />)}
               </div>
-              <p>{t.text}</p>
+              <p lang={t.texts ? lang : "tr"}>{t.texts?.[idx] || r.text}</p>
               <div className="testi-person">
-                <span className="avatar">{initials(t.name)}</span>
-                <div><strong>{t.name}</strong><span>Google yorumu</span></div>
+                <span className="avatar">{initials(r.name)}</span>
+                <div><strong>{r.name}</strong><span>{t.translated || t.label}</span></div>
                 <span className="testi-g"><GoogleG /></span>
               </div>
             </li>
@@ -56,9 +59,9 @@ export default function Testimonials() {
 
         <div className="testi-foot">
           <a className="btn btn-ghost" href={url} target="_blank" rel="noopener noreferrer">
-            Tüm yorumları Google'da gör <ExternalLink size={16} />
+            {t.all} <ExternalLink size={16} />
           </a>
-          <p className="fine">Yorumlar Google Haritalar'dan alınmıştır ({asOf}).</p>
+          <p className="fine">{t.source(t.asOf)}</p>
         </div>
       </div>
     </section>

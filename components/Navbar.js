@@ -1,10 +1,47 @@
 "use client";
 import { useState, useEffect } from "react";
-import { site, masaWhatsApp } from "@/lib/data";
-import { Phone, MessageCircle, Menu, X, UserRound, House, CalendarDays, ChevronDown } from "lucide-react";
+import { site } from "@/lib/data";
+import { dict, waLink, home, livePath, LANGS, LANG_LABEL, LANG_NAME } from "@/lib/i18n";
+import { Phone, MessageCircle, Menu, X, UserRound, House, CalendarDays, ChevronDown, Globe } from "lucide-react";
 import { useAuth } from "@/components/AuthProvider";
 
-export default function Navbar() {
+// Dil seçici: aynı sayfanın diğer dillerdeki adresine götürür
+function LangSwitch({ lang, paths, className = "" }) {
+  return (
+    <div className={`lang-switch ${className}`} role="group" aria-label={dict(lang).nav.language}>
+      {LANGS.map((l) => (
+        <a key={l} href={paths[l]} hrefLang={l} lang={l} className={l === lang ? "on" : ""} aria-current={l === lang ? "page" : undefined} title={LANG_NAME[l]}>
+          {LANG_LABEL[l]}
+        </a>
+      ))}
+    </div>
+  );
+}
+
+// Masaüstü: yer kaplamasın diye açılır dil menüsü
+function LangDrop({ lang, paths }) {
+  return (
+    <div className="nav-drop lang-drop hide-mobile">
+      <button type="button" className="lang-cur" aria-label={`${dict(lang).nav.language}: ${LANG_NAME[lang]}`}>
+        <Globe size={15} /> {LANG_LABEL[lang]} <ChevronDown size={13} />
+      </button>
+      <div className="nav-drop-menu lang-menu">
+        {LANGS.map((l) => (
+          <a key={l} href={paths[l]} hrefLang={l} lang={l} className={l === lang ? "on" : ""} aria-current={l === lang ? "page" : undefined}>
+            <b>{LANG_LABEL[l]}</b> {LANG_NAME[l]}
+          </a>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default function Navbar({ lang = "tr", paths }) {
+  const t = dict(lang).nav;
+  const tr = lang === "tr";
+  const h = home(lang);
+  const a = (id) => (tr ? `/#${id}` : `${h}#${id}`);
+  const alt = paths || { tr: "/", en: "/en", ru: "/ru" };
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const { user, aktifAbone, openAuth, openAccount } = useAuth();
@@ -21,7 +58,7 @@ export default function Navbar() {
   return (
     <header className={`nav-header ${scrolled ? "nav-scrolled" : ""}`}>
       <div className="wrap nav-inner">
-        <a href="/" className="brand-logo" aria-label="Ana sayfa">
+        <a href={h} className="brand-logo" aria-label={t.home}>
           <div className="logo-8ball" aria-hidden="true">
             <svg viewBox="0 0 60 50">
               <defs>
@@ -35,7 +72,7 @@ export default function Navbar() {
               <path d="M54 18 A 26 9 -16 0 1 6 34" fill="none" stroke="#F5D46A" strokeWidth="3.2" strokeLinecap="round" />
             </svg>
           </div>
-          <div className="brand-text">
+          <div className="brand-text" lang="tr">
             <span className="brand-main">Fethiye Bilardo</span>
             <span className="brand-sub">Akademi</span>
           </div>
@@ -44,14 +81,14 @@ export default function Navbar() {
 
         {/* Desktop Links */}
         <nav className="desktop-nav" aria-label="Ana menü">
-          <a href="/" className="nav-home" aria-label="Ana sayfa"><House size={20} fill="currentColor" /></a>
-          <a href="/#masalar" className="nav-link">Masalar & Fiyat</a>
-          <a href="/#salon" className="nav-link">Salon</a>
-          <a href="/#yorumlar" className="nav-link">Yorumlar</a>
-          <a href="/#konum" className="nav-link">Konum</a>
-          <a href="/duyurular" className="nav-link">Duyurular</a>
-          <a href="/canli" className="nav-link nav-live"><span className="live-dot" /> Canlı</a>
-          <div className="nav-drop">
+          <a href={h} className="nav-home" aria-label={t.home}><House size={20} fill="currentColor" /></a>
+          <a href={a("masalar")} className="nav-link">{t.tables}</a>
+          <a href={a("salon")} className="nav-link">{t.salon}</a>
+          <a href={a("yorumlar")} className="nav-link">{t.reviews}</a>
+          <a href={a("konum")} className="nav-link">{t.location}</a>
+          {t.announcements && <a href="/duyurular" className="nav-link">{t.announcements}</a>}
+          <a href={livePath(lang)} className="nav-link nav-live"><span className="live-dot" /> {t.live}</a>
+          {tr && <div className="nav-drop">
             <a href="/kurslar" className="nav-link">Dersler <ChevronDown size={15} /></a>
             <div className="nav-drop-menu">
               <a href="/kurslar">Kurslar</a>
@@ -59,12 +96,13 @@ export default function Navbar() {
               <a href="/kurslar#online">Video Dersler</a>
               <a href="/kurslar#test">Seviye Testi</a>
             </div>
-          </div>
+          </div>}
         </nav>
 
         {/* Action Buttons */}
         <div className="nav-actions">
-          {user ? (
+          <LangDrop lang={lang} paths={alt} />
+          {!tr ? null : user ? (
             <button className="btn-account" onClick={openAccount} title="Hesabım">
               <span className={`account-avatar ${aktifAbone ? "vip" : ""}`}>{initial}</span>
               <span className="hide-mobile">Hesabım</span>
@@ -75,13 +113,13 @@ export default function Navbar() {
               <span className="hide-mobile">Giriş Yap</span>
             </button>
           )}
-          <a href={masaWhatsApp()} target="_blank" rel="noopener noreferrer" className="btn-primary-sm hide-mobile">
-            <CalendarDays size={17} /><span>Masa Ayırt</span>
+          <a href={waLink(lang)} target="_blank" rel="noopener noreferrer" className="btn-primary-sm hide-mobile">
+            <CalendarDays size={17} /><span>{t.book}</span>
           </a>
           <button
             className="mobile-toggle"
             onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Menüyü aç/kapat"
+            aria-label={t.menu}
           >
             {mobileOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -92,19 +130,22 @@ export default function Navbar() {
       {mobileOpen && (
         <div className="mobile-dropdown">
           <div className="wrap mobile-links">
-            <a href="/" onClick={() => setMobileOpen(false)}>🏠 Ana Sayfa</a>
-            <a href="/#masalar" onClick={() => setMobileOpen(false)}>🎱 Masalar & Fiyat</a>
-            <a href="/#salon" onClick={() => setMobileOpen(false)}>🏆 Salon</a>
-            <a href="/#yorumlar" onClick={() => setMobileOpen(false)}>⭐ Google Yorumları</a>
-            <a href="/#konum" onClick={() => setMobileOpen(false)}>📍 Konum & Yol Tarifi</a>
-            <a href="/duyurular" onClick={() => setMobileOpen(false)}>📣 Duyurular</a>
-            <a href="/canli" onClick={() => setMobileOpen(false)}>🔴 Canlı Yayın</a>
-            <a href="/kurslar" onClick={() => setMobileOpen(false)}>🎓 Dersler & Kurslar</a>
-            <a href="/abonelik" onClick={() => setMobileOpen(false)}>💳 Aylık Abonelik</a>
-            <button className="mobile-auth-btn" onClick={() => { setMobileOpen(false); user ? openAccount() : openAuth("giris"); }}>
-              <UserRound size={17} /> {user ? "Hesabım" : "Giriş yap / Üye ol"}
-            </button>
-            <a href={masaWhatsApp()} target="_blank" rel="noopener noreferrer" className="btn btn-gold btn-block mobile-book" onClick={() => setMobileOpen(false)}>Masa Ayırt</a>
+            <LangSwitch lang={lang} paths={alt} className="lang-switch-mobile" />
+            <a href={h} onClick={() => setMobileOpen(false)}>{t.mHome}</a>
+            <a href={a("masalar")} onClick={() => setMobileOpen(false)}>{t.mTables}</a>
+            <a href={a("salon")} onClick={() => setMobileOpen(false)}>{t.mSalon}</a>
+            <a href={a("yorumlar")} onClick={() => setMobileOpen(false)}>{t.mReviews}</a>
+            <a href={a("konum")} onClick={() => setMobileOpen(false)}>{t.mLocation}</a>
+            {t.mAnnouncements && <a href="/duyurular" onClick={() => setMobileOpen(false)}>{t.mAnnouncements}</a>}
+            <a href={livePath(lang)} onClick={() => setMobileOpen(false)}>{t.mLive}</a>
+            {tr && <>
+              <a href="/kurslar" onClick={() => setMobileOpen(false)}>🎓 Dersler & Kurslar</a>
+              <a href="/abonelik" onClick={() => setMobileOpen(false)}>💳 Aylık Abonelik</a>
+              <button className="mobile-auth-btn" onClick={() => { setMobileOpen(false); user ? openAccount() : openAuth("giris"); }}>
+                <UserRound size={17} /> {user ? "Hesabım" : "Giriş yap / Üye ol"}
+              </button>
+            </>}
+            <a href={waLink(lang)} target="_blank" rel="noopener noreferrer" className="btn btn-gold btn-block mobile-book" onClick={() => setMobileOpen(false)}>{t.book}</a>
             <div className="mobile-contact-bar">
               <a href={`tel:${site.phone.replace(/[^0-9+]/g, "")}`} className="mobile-contact-btn">
                 <Phone size={16} /> {site.phone}

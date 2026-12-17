@@ -1,15 +1,17 @@
 import { Phone, MessageCircle, MapPin, Mail, Camera } from "lucide-react";
 import { site } from "@/lib/data";
+import { dict } from "@/lib/i18n";
 
-export default function Footer() {
+export default function Footer({ lang = "tr" }) {
+  const t = dict(lang).footer;
   const year = new Date().getFullYear();
   return (
     <footer className="foot">
       <div className="wrap foot-grid">
         <div>
           <strong className="foot-brand">{site.name}</strong>
-          <p>{site.tagline}</p>
-          <p>4 Amerikan ve 4 adet 3 bant masa · masa saati {site.tableHourly} TL. Birebir bilardo dersi de veriyoruz.</p>
+          <p>{t.tagline}</p>
+          <p>{t.about}</p>
           <p className="foot-social">
             <a href={site.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Camera size={16} /> @fethiyebilardoakademi</a>
             <a href={site.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
@@ -18,20 +20,20 @@ export default function Footer() {
           </p>
         </div>
         <div>
-          <h4>İletişim</h4>
+          <h4>{t.contact}</h4>
           <p><Phone size={15} /> <a href={`tel:${site.phone.replace(/[^0-9+]/g, "")}`}>{site.phone}</a></p>
           <p><MessageCircle size={15} /> <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
           <p><Mail size={15} /> <a href={`mailto:${site.email}`}>{site.email}</a></p>
         </div>
         <div>
-          <h4>Adres</h4>
-          <p><MapPin size={15} /> <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer">{site.address}</a></p>
-          <p>{site.workingHours}</p>
+          <h4>{t.address}</h4>
+          <p><MapPin size={15} /> <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer">{t.addressText}</a></p>
+          <p>{t.hours}</p>
         </div>
       </div>
-      <div className="wrap foot-bottom">© {year} {site.name} · <a href="/gizlilik">Gizlilik politikası</a></div>
+      <div className="wrap foot-bottom">© {year} {site.name} · <a href="/gizlilik">{t.privacy}</a></div>
 
-      <a className="wa-float" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp’tan yaz">
+      <a className="wa-float" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" aria-label={t.wa}>
         <MessageCircle size={26} />
       </a>
     </footer>
